@@ -500,7 +500,7 @@
         </div>
 
         <!-- Paper-Cutout Guide SVG with White Die-Cut Border & Drop Shadow -->
-        <svg viewBox="0 0 64 84" class="w-full h-full drop-shadow-[0_6px_6px_rgba(30,25,15,0.32)]">
+        <svg id="player-sprite" viewBox="0 0 64 84" class="w-full h-full drop-shadow-[0_6px_6px_rgba(30,25,15,0.32)]" style="transform-origin: bottom center;">
           <!-- White Die-Cut Sticker Outline -->
           <g stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round">
             <rect x="18" y="8" width="28" height="24" rx="7" fill="#FFFFFF" />
@@ -1815,6 +1815,7 @@
 
       // Update Character Position, Walk Bob, Jump Height & Leg Swing
       const charEl = document.getElementById('player-character');
+      const spriteEl = document.getElementById('player-sprite');
       const legL = document.getElementById('leg-left');
       const legR = document.getElementById('leg-right');
 
@@ -1825,7 +1826,11 @@
         const totalY = playerState.y + walkBob;
 
         charEl.style.left = `${playerState.x}px`;
-        charEl.style.transform = `translate3d(0, ${-totalY}px, 0) scaleX(${playerState.facing * playerState.squashX}) scaleY(${playerState.squashY}) rotate(${tilt}deg)`;
+        charEl.style.transform = `translate3d(0, ${-totalY}px, 0)`;
+
+        if (spriteEl) {
+          spriteEl.style.transform = `scaleX(${playerState.facing * playerState.squashX}) scaleY(${playerState.squashY}) rotate(${tilt}deg)`;
+        }
 
         if (legL && legR) {
           const swing = isMoving ? Math.sin(playerState.walkCycle) * 3 : (playerState.y > 0 ? -2 : 0);
