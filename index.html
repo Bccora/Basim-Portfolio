@@ -1,0 +1,2449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Muhammed Basim.v — Papercraft Game Dev & UI Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper-cream: #FAF6EE;
+      --paper-warm: #F2EAD8;
+      --paper-kraft: #D4B483;
+      --paper-kraft-dark: #B6925C;
+      --blueprint-blue: #2563EB;
+      --ink-dark: #1E242B;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: var(--paper-cream);
+      color: var(--ink-dark);
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .font-hand {
+      font-family: 'Patrick Hand', cursive;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Tactile Paper Cardstock Elevation & Folded Creases */
+    .paper-sheet {
+      background-color: var(--paper-cream);
+      background-image:
+        linear-gradient(135deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 48%, rgba(180,155,120,0.12) 100%);
+      box-shadow:
+        0 10px 22px -6px rgba(45, 35, 20, 0.22),
+        0 2px 5px rgba(45, 35, 20, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      border: 1.5px solid rgba(160, 136, 102, 0.35);
+    }
+
+    .paper-kraft {
+      background-color: var(--paper-kraft);
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 2px, transparent 2px, transparent 6px),
+        linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(120,85,40,0.18) 100%);
+      box-shadow:
+        0 12px 24px -6px rgba(45, 30, 10, 0.28),
+        inset 0 1px 0 rgba(255, 248, 230, 0.55);
+      border: 1.5px solid rgba(120, 86, 44, 0.45);
+    }
+
+    .paper-blueprint {
+      background-color: #2563EB;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.14) 1px, transparent 1px);
+      background-size: 18px 18px;
+      box-shadow:
+        0 12px 24px -6px rgba(29, 78, 216, 0.35),
+        inset 0 1px 0 rgba(255,255,255,0.35);
+    }
+
+    /* Translucent Masking Tape Strips */
+    .masking-tape {
+      background: rgba(247, 232, 185, 0.78);
+      border-left: 1px dashed rgba(165, 140, 90, 0.45);
+      border-right: 1px dashed rgba(165, 140, 90, 0.45);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(1px);
+    }
+
+    /* Subtle Notebook Ruled Lines */
+    .notebook-lines {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 27px,
+        rgba(37, 99, 235, 0.14) 28px
+      );
+    }
+
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .animate-pulse-badge {
+      animation: pulseBadge 1.8s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar for Modals */
+    .paper-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+    .paper-scroll::-webkit-scrollbar-track {
+      background: #EFE6D5;
+      border-radius: 9999px;
+    }
+    .paper-scroll::-webkit-scrollbar-thumb {
+      background: #C4A474;
+      border-radius: 9999px;
+    }
+
+    /* Print Stylesheet for Paper CV Modal */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #resume-modal, #resume-modal * {
+        visibility: visible;
+      }
+      #resume-modal {
+        position: fixed;
+        inset: 0;
+        background: white !important;
+        padding: 0 !important;
+      }
+      #resume-modal .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Subtle Full-Screen Paper Fiber Grain Overlay -->
+  <svg class="pointer-events-none fixed inset-0 z-50 h-full w-full opacity-[0.045]" xmlns="http://www.w3.org/2000/svg">
+    <filter id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#paper-grain)" />
+  </svg>
+
+  <!-- =======================================================================
+       TOP HUD: BOOKMARK NAVIGATION BAR, STAR COUNTER, PAPER CV & SOUND TOGGLE
+  ======================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-40 px-2.5 sm:px-5 pt-2.5 sm:pt-3.5 pointer-events-none flex flex-wrap items-center justify-between gap-2">
+
+    <!-- Left Brand Badge -->
+    <div class="pointer-events-auto paper-sheet px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl flex items-center gap-2.5 border border-stone-400/40">
+      <div class="w-8 h-8 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center shadow-sm text-sm">
+        MB
+      </div>
+      <div class="leading-tight">
+        <div class="font-bold text-xs sm:text-sm tracking-tight text-stone-900">MUHAMMED BASIM.V</div>
+        <div class="text-[10px] sm:text-xs font-mono-code text-blue-700 font-bold">UNITY &amp; GAME UI PORTFOLIO</div>
+      </div>
+    </div>
+
+    <!-- Center Paper Bookmark Tabs (Instant Camera/Character Warp) -->
+    <nav aria-label="World Zones" class="pointer-events-auto flex items-center gap-1 sm:gap-1.5 bg-[#E8DEC8]/90 backdrop-blur-sm p-1 rounded-2xl border border-stone-400/35 shadow-md overflow-x-auto max-w-full">
+      <button onclick="jumpToZone(0)" data-zone-btn="0" class="zone-tab px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-blue-600 text-white shadow-sm whitespace-nowrap">
+        Spawn
+      </button>
+      <button onclick="jumpToZone(1)" data-zone-btn="1" class="zone-tab px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-[#FAF6EE] text-stone-800 hover:bg-amber-100 whitespace-nowrap">
+        1. Quest Log
+      </button>
+      <button onclick="jumpToZone(2)" data-zone-btn="2" class="zone-tab px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-[#FAF6EE] text-stone-800 hover:bg-amber-100 whitespace-nowrap">
+        2. Arcade (9 + 3 WIP)
+      </button>
+      <button onclick="jumpToZone(3)" data-zone-btn="3" class="zone-tab px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-[#FAF6EE] text-stone-800 hover:bg-amber-100 whitespace-nowrap">
+        3. UI Cinema (4 Videos)
+      </button>
+      <button onclick="jumpToZone(4)" data-zone-btn="4" class="zone-tab px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-[#FAF6EE] text-stone-800 hover:bg-amber-100 whitespace-nowrap">
+        4. Mini-Game
+      </button>
+      <button onclick="jumpToZone(5)" data-zone-btn="5" class="zone-tab px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-[#FAF6EE] text-stone-800 hover:bg-amber-100 whitespace-nowrap">
+        5. Contact
+      </button>
+    </nav>
+
+    <!-- Right Controls: Paper CV & Sound Toggle -->
+    <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
+      <!-- Paper CV Button -->
+      <button onclick="openResumeModal()" class="paper-sheet hover:bg-amber-50 active:translate-y-0.5 px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-bold text-stone-800 flex items-center gap-1.5 transition">
+        <span>📄</span>
+        <span>Paper CV</span>
+      </button>
+
+      <!-- Sound Toggle -->
+      <button id="audio-toggle-btn" onclick="toggleAudio()" aria-label="Toggle Paper Sound Effects" class="paper-sheet hover:bg-blue-50 active:translate-y-0.5 w-9 h-9 rounded-2xl flex items-center justify-center text-base transition" title="Toggle Paper Sound Effects">
+        🔊
+      </button>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       MAIN PLAYABLE PAPERCRAFT DIORAMA VIEWPORT
+  ======================================================================== -->
+  <main id="diorama-viewport" class="relative w-screen h-screen overflow-hidden bg-gradient-to-b from-[#EDE4D0] via-[#F6EFE0] to-[#FAF6EE]">
+
+    <!-- PARALLAX LAYER 1: Cutout Paper Clouds & Hanging Paper Sun -->
+    <div id="parallax-clouds" class="absolute inset-0 pointer-events-none will-change-transform">
+      <!-- Hanging Origami Sun -->
+      <div class="absolute top-16 left-[340px] flex flex-col items-center">
+        <div class="w-[1.5px] h-14 bg-stone-400/50"></div>
+        <div class="w-16 h-16 rounded-full bg-amber-300 border-2 border-amber-500/40 shadow-md flex items-center justify-center">
+          <div class="w-11 h-11 rounded-full bg-amber-200/80"></div>
+        </div>
+      </div>
+
+      <!-- Paper Cutout Clouds -->
+      <svg class="absolute top-24 left-[140px] w-44 h-20 drop-shadow-md" viewBox="0 0 180 80">
+        <path d="M25,65 H150 A20,20 0 0,0 148,26 A28,28 0 0,0 96,18 A24,24 0 0,0 52,28 A18,18 0 0,0 25,65 Z" fill="#FFFFFF" stroke="#D6CBB8" stroke-width="2" />
+      </svg>
+      <svg class="absolute top-20 left-[880px] w-52 h-24 drop-shadow-md" viewBox="0 0 180 80">
+        <path d="M25,65 H150 A20,20 0 0,0 148,26 A28,28 0 0,0 96,18 A24,24 0 0,0 52,28 A18,18 0 0,0 25,65 Z" fill="#FFFFFF" stroke="#D6CBB8" stroke-width="2" />
+      </svg>
+      <svg class="absolute top-28 left-[1680px] w-48 h-20 drop-shadow-md" viewBox="0 0 180 80">
+        <path d="M25,65 H150 A20,20 0 0,0 148,26 A28,28 0 0,0 96,18 A24,24 0 0,0 52,28 A18,18 0 0,0 25,65 Z" fill="#FFFFFF" stroke="#D6CBB8" stroke-width="2" />
+      </svg>
+      <svg class="absolute top-20 left-[2560px] w-56 h-24 drop-shadow-md" viewBox="0 0 180 80">
+        <path d="M25,65 H150 A20,20 0 0,0 148,26 A28,28 0 0,0 96,18 A24,24 0 0,0 52,28 A18,18 0 0,0 25,65 Z" fill="#FFFFFF" stroke="#D6CBB8" stroke-width="2" />
+      </svg>
+      <svg class="absolute top-24 left-[3420px] w-48 h-20 drop-shadow-md" viewBox="0 0 180 80">
+        <path d="M25,65 H150 A20,20 0 0,0 148,26 A28,28 0 0,0 96,18 A24,24 0 0,0 52,28 A18,18 0 0,0 25,65 Z" fill="#FFFFFF" stroke="#D6CBB8" stroke-width="2" />
+      </svg>
+      <svg class="absolute top-20 left-[4300px] w-52 h-24 drop-shadow-md" viewBox="0 0 180 80">
+        <path d="M25,65 H150 A20,20 0 0,0 148,26 A28,28 0 0,0 96,18 A24,24 0 0,0 52,28 A18,18 0 0,0 25,65 Z" fill="#FFFFFF" stroke="#D6CBB8" stroke-width="2" />
+      </svg>
+    </div>
+
+    <!-- PARALLAX LAYER 2: Layered Origami Mountains & Kraft Hills -->
+    <div id="parallax-hills" class="absolute inset-x-0 bottom-20 h-80 pointer-events-none will-change-transform">
+      <svg class="w-[9200px] h-full" viewBox="0 0 9200 320" preserveAspectRatio="none">
+        <!-- Back Blueprint Blue Origami Peaks -->
+        <polygon points="0,320 220,90 440,320" fill="#DBEAFE" stroke="#93C5FD" stroke-width="2" />
+        <polygon points="220,90 310,320 440,320" fill="#BFDBFE" />
+
+        <polygon points="750,320 1040,60 1320,320" fill="#DBEAFE" stroke="#93C5FD" stroke-width="2" />
+        <polygon points="1040,60 1160,320 1320,320" fill="#BFDBFE" />
+
+        <polygon points="1800,320 2120,75 2450,320" fill="#DBEAFE" stroke="#93C5FD" stroke-width="2" />
+        <polygon points="2120,75 2270,320 2450,320" fill="#BFDBFE" />
+
+        <polygon points="2950,320 3280,65 3600,320" fill="#DBEAFE" stroke="#93C5FD" stroke-width="2" />
+        <polygon points="3280,65 3420,320 3600,320" fill="#BFDBFE" />
+
+        <polygon points="4050,320 4380,80 4700,320" fill="#DBEAFE" stroke="#93C5FD" stroke-width="2" />
+        <polygon points="4380,80 4520,320 4700,320" fill="#BFDBFE" />
+
+        <polygon points="5200,320 5540,70 5880,320" fill="#DBEAFE" stroke="#93C5FD" stroke-width="2" />
+        <polygon points="5540,70 5690,320 5880,320" fill="#BFDBFE" />
+
+        <polygon points="6350,320 6700,75 7050,320" fill="#DBEAFE" stroke="#93C5FD" stroke-width="2" />
+        <polygon points="6700,75 6860,320 7050,320" fill="#BFDBFE" />
+
+        <polygon points="7500,320 7850,70 8200,320" fill="#DBEAFE" stroke="#93C5FD" stroke-width="2" />
+        <polygon points="7850,70 8010,320 8200,320" fill="#BFDBFE" />
+
+        <polygon points="8400,320 8750,75 9100,320" fill="#DBEAFE" stroke="#93C5FD" stroke-width="2" />
+        <polygon points="8750,75 8910,320 9100,320" fill="#BFDBFE" />
+
+        <!-- Foreground Warm Kraft Paper Hills -->
+        <path d="M0,320 Q320,160 680,320 Z" fill="#E6D5B8" stroke="#C9B089" stroke-width="2" />
+        <path d="M540,320 Q960,140 1420,320 Z" fill="#DFC9A6" stroke="#C9B089" stroke-width="2" />
+        <path d="M1320,320 Q1760,170 2200,320 Z" fill="#E6D5B8" stroke="#C9B089" stroke-width="2" />
+        <path d="M2080,320 Q2540,145 3020,320 Z" fill="#DFC9A6" stroke="#C9B089" stroke-width="2" />
+        <path d="M2900,320 Q3380,165 3850,320 Z" fill="#E6D5B8" stroke="#C9B089" stroke-width="2" />
+        <path d="M3720,320 Q4200,150 4700,320 Z" fill="#DFC9A6" stroke="#C9B089" stroke-width="2" />
+        <path d="M4550,320 Q5050,160 5600,320 Z" fill="#E6D5B8" stroke="#C9B089" stroke-width="2" />
+        <path d="M5450,320 Q5980,150 6520,320 Z" fill="#DFC9A6" stroke="#C9B089" stroke-width="2" />
+        <path d="M6400,320 Q7100,160 7750,320 Z" fill="#E6D5B8" stroke="#C9B089" stroke-width="2" />
+        <path d="M7600,320 Q8200,155 8800,320 Z" fill="#DFC9A6" stroke="#C9B089" stroke-width="2" />
+        <path d="M8400,320 Q8800,165 9200,320 Z" fill="#E6D5B8" stroke="#C9B089" stroke-width="2" />
+      </svg>
+    </div>
+
+    <!-- MAIN WORLD STAGE (Moves horizontally with cameraX) -->
+    <div id="world-stage" class="absolute top-0 left-0 h-full will-change-transform" style="width: 10540px;">
+
+      <!-- ===================================================================
+           ZONE 0 (x: 80 to 720) — SPAWN CARD & INTRO BANNER
+      ==================================================================== -->
+      <section id="zone-0" class="absolute bottom-24 left-[80px] flex items-end gap-8">
+        <div class="relative paper-sheet p-6 sm:p-7 rounded-3xl w-[340px] sm:w-[460px] border-2 border-stone-800/15 transform -rotate-1">
+          <div class="masking-tape w-24 h-5 absolute -top-2.5 left-12 transform -rotate-3"></div>
+          <div class="masking-tape w-20 h-5 absolute -top-2.5 right-10 transform rotate-3"></div>
+
+          <div class="inline-flex items-center gap-1.5 bg-blue-600 text-white text-[11px] font-mono-code font-bold px-3 py-1 rounded-full mb-2 shadow-xs">
+            <span>🎮 INTERACTIVE PAPERCRAFT WORLD</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-bold text-stone-900 leading-tight">
+            Muhammed Basim.v
+          </h1>
+          <p class="text-xs sm:text-sm font-mono-code font-bold text-blue-700 mt-1">
+            Unity Game Developer (2D / 2.5D / 3D) &amp; Game UI/UX Designer
+          </p>
+          <p class="text-xs sm:text-sm text-stone-600 mt-2.5 leading-relaxed">
+            Welcome to my interactive cardstock portfolio! Walk your paper guide right (or click any tab/booth) to explore my <strong>9 Shipped Games</strong>, <strong>3 Ongoing Prototypes</strong>, <strong>4 Unity UI Video Reels</strong>, and a playable <strong>Mini-Game Booth</strong>.
+          </p>
+
+          <div class="mt-4 pt-3 border-t border-dashed border-stone-300 flex flex-wrap items-center gap-2 text-[11px] font-mono-code text-stone-700">
+            <span class="bg-amber-100 border border-amber-300 px-2 py-1 rounded-lg font-bold">◀ ▶ / A-D Walk Guide</span>
+            <span class="bg-amber-100 border border-amber-300 px-2 py-1 rounded-lg font-bold">Click Ground to Walk</span>
+            <span class="bg-blue-100 border border-blue-300 text-blue-800 px-2 py-1 rounded-lg font-bold">[E] or Click Booths</span>
+          </div>
+        </div>
+
+        <!-- Origami Signpost pointing Right -->
+        <div class="hidden sm:flex flex-col items-center mb-2">
+          <div class="paper-blueprint text-white px-4 py-2 rounded-xl font-bold text-xs shadow-md border border-white/40 transform rotate-2">
+            WALK GUIDE RIGHT ➔
+          </div>
+          <div class="w-3 h-16 paper-kraft border-x border-amber-900/30"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           ZONE 1 (x: 880 to 1800) — QUEST LOG, SKILLS & EDUCATION NOTEBOOK
+      ==================================================================== -->
+      <section id="zone-1" class="absolute bottom-24 left-[880px] flex items-end gap-7">
+        <!-- Spiral Notebook Card -->
+        <div class="relative paper-sheet notebook-lines p-6 sm:p-7 rounded-3xl w-[360px] sm:w-[490px] border-2 border-stone-800/15 transform rotate-1">
+          <div class="masking-tape w-20 h-5 absolute -top-2.5 left-12 transform -rotate-2"></div>
+
+          <div class="flex items-center justify-between border-b-2 border-dashed border-stone-300 pb-2.5 mb-3">
+            <div>
+              <span class="text-[11px] font-mono-code font-bold text-blue-600">ZONE 01 // DEVELOPER QUEST LOG</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Skills &amp; Training</h2>
+            </div>
+            <span class="text-2xl">📓</span>
+          </div>
+
+          <!-- Stamped Skill Badges -->
+          <div class="mb-3.5">
+            <div class="text-[11px] font-mono-code font-bold uppercase text-stone-500 mb-1.5">Core Stack &amp; Tools</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-xl bg-blue-600 text-white text-xs font-bold shadow-xs">Unity 6 (2D / 2.5D / 3D)</span>
+              <span class="px-2.5 py-1 rounded-xl bg-amber-500 text-stone-950 text-xs font-bold shadow-xs">C# Gameplay &amp; UI</span>
+              <span class="px-2.5 py-1 rounded-xl bg-stone-800 text-white text-xs font-bold shadow-xs">Canvas &amp; TextMeshPro</span>
+              <span class="px-2.5 py-1 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-xs">Animation &amp; Game Juice</span>
+              <span class="px-2.5 py-1 rounded-xl bg-rose-600 text-white text-xs font-bold shadow-xs">PlayerPrefs &amp; Save Systems</span>
+              <span class="px-2.5 py-1 rounded-xl bg-indigo-600 text-white text-xs font-bold shadow-xs">Python (NPTEL)</span>
+            </div>
+          </div>
+
+          <!-- Education & Training Milestones -->
+          <div class="space-y-2 text-xs sm:text-sm bg-[#FAF6EE]/90 p-3.5 rounded-2xl border border-stone-300/80">
+            <div class="flex items-start gap-2">
+              <span class="text-blue-600 font-bold">🎓</span>
+              <div>
+                <strong class="text-stone-900">Bachelor of Computer Applications (BCA)</strong>
+                <div class="text-xs text-stone-600">St. Mary's College, Puthanangadi</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="text-amber-600 font-bold">🕹️</span>
+              <div>
+                <strong class="text-stone-900">Game Development Specialization</strong>
+                <div class="text-xs text-stone-600">EXR.games Institute — Shipped 9+ Unity arcade &amp; UI prototypes</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="text-emerald-600 font-bold">🐍</span>
+              <div>
+                <strong class="text-stone-900">Python for Data Science Certification</strong>
+                <div class="text-xs text-stone-600">Swayam NPTEL Certified</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           ZONE 2 (x: 1960 to 6560) — COMPLETED GAMES (9) + ONGOING PROJECTS (3)
+      ==================================================================== -->
+      <section id="zone-2" class="absolute bottom-24 left-[1960px] flex items-end">
+        <!-- Zone 2 Blueprint Banner Arch -->
+        <div class="relative paper-blueprint text-white px-6 py-5 rounded-2xl w-[290px] mr-8 mb-6 transform -rotate-1 border-2 border-white/40">
+          <div class="masking-tape w-16 h-5 absolute -top-2.5 left-10 transform -rotate-6"></div>
+          <div class="text-xs font-mono-code uppercase tracking-widest text-blue-200 mb-1">ZONE 02 // 9 SHIPPED + 3 WIP</div>
+          <h2 class="text-2xl font-bold leading-tight">THE GAME ARCADE GALLERY</h2>
+          <p class="text-xs text-blue-100 mt-2 leading-relaxed">
+            Walk your guide past the <strong>9 Completed Arcade Booths</strong> and the <strong>3 Ongoing Dev Prototypes</strong>—press <span class="bg-white text-blue-700 font-mono-code font-bold px-1.5 py-0.5 rounded">E</span> or click any booth!
+          </p>
+        </div>
+
+        <!-- Container for Completed Games (9) + Ongoing Projects Divider & Booths (3) -->
+        <div id="arcade-booths-container" class="flex items-end"></div>
+      </section>
+
+      <!-- ===================================================================
+           ZONE 3 (x: 6680 to 8540) — UI & SYSTEMS SCREENING ROOM (4 Videos)
+      ==================================================================== -->
+      <section id="zone-3" class="absolute bottom-24 left-[6680px] flex items-end">
+        <!-- Papercraft Cinema Marquee Banner -->
+        <div class="relative paper-kraft px-6 py-5 rounded-2xl w-[290px] mr-8 mb-6 transform rotate-1 border-2 border-amber-900/35">
+          <div class="masking-tape w-16 h-5 absolute -top-2.5 right-8 transform rotate-6"></div>
+          <div class="paper-sheet p-4 rounded-xl">
+            <div class="inline-flex items-center gap-1.5 bg-rose-600 text-white text-[11px] font-mono-code font-bold px-2.5 py-0.5 rounded-full mb-1.5">
+              <span>🎬 ZONE 03 // UI CINEMA</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-stone-900 leading-tight">UI &amp; SYSTEMS SCREENING ROOM</h2>
+            <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+              Interactive Unity Canvas &amp; C# UI systems in action. Walk up to any video reel card and press <span class="bg-blue-600 text-white font-mono-code font-bold px-1.5 py-0.5 rounded">E</span> or click to watch!
+            </p>
+          </div>
+        </div>
+
+        <!-- Container for the 4 Papercraft UI Video Reel Booths (Injected by JS) -->
+        <div id="ui-cinema-container" class="flex items-end gap-8"></div>
+      </section>
+
+      <!-- ===================================================================
+           ZONE 4 (x: 8660 to 9280) — PLAYABLE MINI-GAME BOOTH
+      ==================================================================== -->
+      <section id="zone-4" class="absolute bottom-24 left-[8660px] flex items-end">
+        <div id="minigame-booth" class="relative paper-kraft p-5 sm:p-6 rounded-3xl w-[360px] sm:w-[440px] border-2 border-amber-900/30">
+          <div class="masking-tape w-20 h-5 absolute -top-2.5 left-10 transform -rotate-3"></div>
+          <div class="masking-tape w-20 h-5 absolute -top-2.5 right-10 transform rotate-3"></div>
+
+          <div class="paper-sheet p-5 rounded-2xl text-center relative overflow-hidden">
+            <div class="inline-block bg-rose-500 text-white text-xs font-mono-code font-bold px-3 py-1 rounded-full mb-2 shadow-sm animate-pulse-badge">
+              ★ ZONE 04 // PLAYABLE DEMO BOOTH
+            </div>
+            <h2 class="text-2xl font-bold text-stone-900">PAPER DODGER: JUICE TEST</h2>
+            <p class="text-xs sm:text-sm text-stone-600 mt-1.5">
+              Experience Basim's signature game feel! Dodge incoming origami darts for 15 seconds with squash-and-stretch physics &amp; screen shake.
+            </p>
+
+            <div class="mt-4 flex flex-col sm:flex-row items-center justify-center gap-2.5">
+              <button onclick="openMiniGameModal()" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 active:translate-y-0.5 text-white font-bold px-5 py-2.5 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm">
+                <span>▶ Play 15s Mini-Game</span>
+              </button>
+              <span class="text-xs font-mono-code text-stone-500">or Press [E] nearby</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           ZONE 5 (x: 9400 to 10360) — CONTACT & FOLDED PAPER MAILBOX
+      ==================================================================== -->
+      <section id="zone-5" class="absolute bottom-24 left-[9400px] flex items-end gap-6 sm:gap-8">
+
+        <!-- Folded Paper Mailbox -->
+        <div class="flex flex-col items-center">
+          <div class="relative w-32 h-24 bg-blue-600 rounded-t-full border-2 border-blue-800 shadow-lg flex flex-col items-center justify-center p-2">
+            <!-- Raised Red Flag -->
+            <div class="absolute -right-3 top-3 w-3 h-12 bg-rose-500 rounded-t-md border border-rose-700 origin-bottom transform rotate-12">
+              <div class="w-5 h-3 bg-rose-500 -ml-2 rounded-sm"></div>
+            </div>
+            <div class="w-20 h-3 bg-blue-900 rounded-full mb-1"></div>
+            <span class="text-[10px] font-mono-code font-bold text-white tracking-wider">BASIM POST</span>
+          </div>
+          <div class="w-6 h-24 paper-kraft border-x border-amber-900/30"></div>
+        </div>
+
+        <!-- Stamped Postcard & Recruiter Action Card -->
+        <div class="relative paper-sheet w-[355px] sm:w-[475px] p-5 sm:p-6 rounded-2xl border-2 border-stone-800/15">
+          <div class="masking-tape w-20 h-5 absolute -top-2.5 left-12 transform -rotate-2"></div>
+
+          <!-- Postcard Header & Stamp -->
+          <div class="flex items-start justify-between gap-3 border-b-2 border-dashed border-stone-300 pb-3 mb-3">
+            <div>
+              <span class="text-xs font-mono-code font-bold text-blue-600">ZONE 05 // DISPATCH</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Let's Build Great Games!</h2>
+              <p class="text-xs sm:text-sm text-stone-600">Open to Unity Game Developer &amp; Game UI Designer roles, internships &amp; indie collaborations.</p>
+            </div>
+            <!-- Postage Stamp -->
+            <div class="w-16 h-16 bg-amber-100 border-2 border-dashed border-rose-400 rounded-lg p-1 flex flex-col items-center justify-center shrink-0 transform rotate-3 shadow-sm text-center">
+              <span class="text-lg leading-none">🎮</span>
+              <span class="text-[8px] font-mono-code font-bold text-rose-700 leading-tight mt-0.5">KERALA<br>INDIA</span>
+            </div>
+          </div>
+
+          <!-- Quick Contact Copy Pills -->
+          <div class="space-y-2 mb-4">
+            <div class="flex items-center justify-between bg-[#F3ECE0] px-3 py-2 rounded-xl border border-stone-300/70">
+              <div class="text-xs sm:text-sm truncate">
+                <span class="font-bold text-stone-700">Email:</span>
+                <span class="font-mono-code text-blue-700 ml-1">basim.gamedev@example.com</span>
+              </div>
+              <button onclick="copyText('basim.gamedev@example.com', 'Email address')" class="text-xs font-bold bg-white hover:bg-blue-50 text-blue-700 px-2.5 py-1 rounded-lg border border-blue-200 shadow-sm shrink-0">
+                Copy
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between bg-[#F3ECE0] px-3 py-2 rounded-xl border border-stone-300/70">
+              <div class="text-xs sm:text-sm truncate">
+                <span class="font-bold text-stone-700">GitHub:</span>
+                <span class="font-mono-code text-stone-800 ml-1">github.com/muhammedbasim-v</span>
+              </div>
+              <button onclick="copyText('https://github.com/muhammedbasim-v', 'GitHub link')" class="text-xs font-bold bg-white hover:bg-blue-50 text-blue-700 px-2.5 py-1 rounded-lg border border-blue-200 shadow-sm shrink-0">
+                Copy
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between bg-[#F3ECE0] px-3 py-2 rounded-xl border border-stone-300/70">
+              <div class="text-xs sm:text-sm truncate">
+                <span class="font-bold text-stone-700">itch.io:</span>
+                <span class="font-mono-code text-stone-800 ml-1">muhammedbasim.itch.io</span>
+              </div>
+              <button onclick="copyText('https://muhammedbasim.itch.io', 'itch.io link')" class="text-xs font-bold bg-white hover:bg-blue-50 text-blue-700 px-2.5 py-1 rounded-lg border border-blue-200 shadow-sm shrink-0">
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <!-- Postcard Action Buttons -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="openPostcardModal()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded-xl shadow transition text-xs sm:text-sm flex items-center justify-center gap-1.5">
+              <span>✉ Send Postcard</span>
+            </button>
+            <button onclick="openResumeModal()" class="flex-1 bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold py-2.5 px-4 rounded-xl shadow transition text-xs sm:text-sm flex items-center justify-center gap-1.5">
+              <span>📄 Print Paper CV</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           DUST PARTICLES LAYER
+      ==================================================================== -->
+      <div id="particles-layer" class="absolute inset-0 pointer-events-none"></div>
+
+      <!-- ===================================================================
+           PAPER-CUTOUT PORTFOLIO GUIDE CHARACTER
+      ==================================================================== -->
+      <div id="player-character" class="absolute bottom-24 left-[120px] w-12 h-16 z-20 will-change-transform pointer-events-none" style="transform-origin: bottom center;">
+        <!-- Floating Guide Speech / Interaction Bubble above Character -->
+        <div id="interact-prompt" class="absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap bg-stone-900 text-white text-[11px] font-mono-code font-bold px-2.5 py-1 rounded-lg shadow-md border border-white/20">
+          👋 Welcome! Walk Right ➔
+        </div>
+
+        <!-- Paper-Cutout Guide SVG with White Die-Cut Border & Drop Shadow -->
+        <svg viewBox="0 0 64 84" class="w-full h-full drop-shadow-[0_6px_6px_rgba(30,25,15,0.32)]">
+          <!-- White Die-Cut Sticker Outline -->
+          <g stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round">
+            <rect x="18" y="8" width="28" height="24" rx="7" fill="#FFFFFF" />
+            <rect x="16" y="34" width="32" height="26" rx="6" fill="#FFFFFF" />
+            <rect x="20" y="60" width="9" height="16" rx="4" fill="#FFFFFF" />
+            <rect x="35" y="60" width="9" height="16" rx="4" fill="#FFFFFF" />
+          </g>
+          <!-- Folded Paper Cap / Visor -->
+          <path d="M16,14 L48,14 L52,19 L16,19 Z" fill="#1D4ED8" />
+          <rect x="18" y="8" width="28" height="8" rx="4" fill="#2563EB" />
+          <!-- Paper Face -->
+          <rect x="19" y="16" width="26" height="16" rx="5" fill="#FDE68A" />
+          <!-- Expressive Ink Eyes -->
+          <circle cx="28" cy="23" r="2.3" fill="#1E242B" />
+          <circle cx="38" cy="23" r="2.3" fill="#1E242B" />
+          <!-- Paper Hoodie Body -->
+          <rect x="16" y="34" width="32" height="26" rx="6" fill="#2563EB" />
+          <!-- Folded Paper Scarf -->
+          <rect x="15" y="33" width="34" height="6" rx="3" fill="#F59E0B" />
+          <path d="M22,38 L27,38 L25,49 L20,47 Z" fill="#D97706" />
+          <!-- Pocket / Emblem -->
+          <polygon points="32,43 35,48 32,53 29,48" fill="#93C5FD" />
+          <!-- Paper Cutout Legs -->
+          <rect id="leg-left" x="20" y="60" width="9" height="16" rx="4" fill="#1E293B" />
+          <rect id="leg-right" x="35" y="60" width="9" height="16" rx="4" fill="#1E293B" />
+        </svg>
+      </div>
+
+      <!-- ===================================================================
+           FOREGROUND LAYER: TACTILE CORRUGATED KRAFT CARDBOARD GROUND STRIP
+      ==================================================================== -->
+      <div class="absolute bottom-0 inset-x-0 h-24 paper-kraft border-t-4 border-[#9C7844] z-10 flex flex-col justify-between">
+        <!-- Top Grass / Blueprint Trim Strip -->
+        <div class="h-3 w-full bg-[#65A30D] border-b-2 border-[#4D7C0F] opacity-90"></div>
+        <!-- Ruler Tick Marks along Ground -->
+        <div id="floor-ruler" class="w-full h-6 flex items-end opacity-35 overflow-hidden px-4"></div>
+        <div class="h-4 w-full bg-[#B6925C]/60"></div>
+      </div>
+
+    </div><!-- End #world-stage -->
+
+    <!-- =====================================================================
+         MOBILE & TOUCH CONTROLS OVERLAY (Bottom Left Walk D-Pad + Bottom Right Action)
+    ====================================================================== -->
+    <div class="fixed bottom-4 inset-x-3 sm:inset-x-6 z-30 pointer-events-none flex items-end justify-between">
+      <!-- Left/Right Touch Buttons -->
+      <div class="pointer-events-auto flex items-center gap-2 sm:hidden">
+        <button id="touch-left" aria-label="Walk Guide Left" class="paper-sheet active:bg-blue-100 w-14 h-14 rounded-2xl flex items-center justify-center text-xl font-bold text-stone-800 shadow-lg border-2 border-stone-400/40">
+          ◀
+        </button>
+        <button id="touch-right" aria-label="Walk Guide Right" class="paper-sheet active:bg-blue-100 w-14 h-14 rounded-2xl flex items-center justify-center text-xl font-bold text-stone-800 shadow-lg border-2 border-stone-400/40">
+          ▶
+        </button>
+      </div>
+
+      <!-- Center Helper Pill (Desktop & Mobile) -->
+      <div class="hidden md:flex items-center gap-2 paper-sheet px-4 py-1.5 rounded-full text-xs text-stone-600 shadow-md">
+        <span class="font-bold text-blue-600">GUIDE TIP:</span>
+        <span>Use <strong>Arrow Keys / A-D</strong> or <strong>click anywhere</strong> to walk, press <strong>Space / W</strong> to jump for fun, and <strong>[E]</strong> or click booths!</span>
+      </div>
+
+      <!-- Right Touch Action & Jump Buttons -->
+      <div class="pointer-events-auto flex items-center gap-2 sm:hidden">
+        <button id="touch-interact" onclick="triggerCurrentInteraction()" class="hidden bg-amber-500 active:bg-amber-600 text-stone-950 font-bold h-14 px-4 rounded-2xl shadow-lg border-2 border-amber-700/30 text-sm">
+          Open [E]
+        </button>
+        <button id="touch-jump" aria-label="Jump" class="paper-sheet active:bg-blue-100 w-14 h-14 rounded-2xl flex items-center justify-center text-lg font-bold text-blue-700 shadow-lg border-2 border-blue-400/40">
+          ▲
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Toast Notification Banner -->
+    <div id="toast-banner" class="pointer-events-none fixed bottom-20 left-1/2 -translate-x-1/2 z-50 opacity-0 transition-all duration-300 transform translate-y-2">
+      <div id="toast-text" class="paper-sheet px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-stone-900 border-2 border-blue-500/40 shadow-xl text-center max-w-[90vw]">
+        Notification
+      </div>
+    </div>
+
+  </main>
+
+  <!-- =======================================================================
+       MODAL 1: GAME DOSSIER & GAMEPLAY VIDEO MODAL (ZONE 2)
+  ======================================================================== -->
+  <div id="game-modal" class="hidden fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="paper-sheet relative w-full max-w-2xl max-h-[92vh] rounded-3xl p-5 sm:p-7 overflow-y-auto paper-scroll border-2 border-stone-800/20">
+      <div class="masking-tape w-24 h-6 absolute -top-3 left-1/2 -translate-x-1/2"></div>
+
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-3 border-b-2 border-dashed border-stone-300 pb-3.5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span id="modal-game-badge" class="px-2.5 py-0.5 rounded-full text-white font-mono-code text-xs font-bold bg-blue-600">UNITY 2D</span>
+            <span id="modal-game-genre" class="text-xs font-mono-code font-bold text-stone-600">Arcade</span>
+            <span id="modal-game-status" class="text-xs font-mono-code font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-300">COMPLETED</span>
+          </div>
+          <h2 id="modal-game-title" class="text-2xl sm:text-3xl font-bold text-stone-900">Game Title</h2>
+        </div>
+        <button onclick="closeGameModal()" aria-label="Close Dossier" class="w-9 h-9 rounded-xl bg-stone-200 hover:bg-rose-500 hover:text-white font-bold flex items-center justify-center transition shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <!-- Gameplay Video Player Section -->
+      <div id="modal-game-video-section" class="mt-4">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-mono-code font-bold uppercase tracking-wider text-rose-600 flex items-center gap-1.5">
+            <span>🎬 GAMEPLAY RECORDING</span>
+          </span>
+          <a id="modal-game-video-external" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold px-3 py-1 rounded-lg shadow-xs transition">
+            <span>▶ Open Video in Drive</span>
+          </a>
+        </div>
+        <div class="rounded-2xl overflow-hidden border-2 border-stone-800/20 bg-stone-950 aspect-video shadow-md">
+          <iframe
+            id="modal-game-video-iframe"
+            class="w-full h-full"
+            src=""
+            title="Gameplay Video"
+            frameborder="0"
+            allow="autoplay; fullscreen"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- Artwork Sticker & Tagline Banner -->
+      <div id="modal-game-banner" class="mt-4 rounded-2xl p-4 text-white flex flex-col sm:flex-row items-center gap-4 shadow-inner">
+        <div id="modal-game-artwork" class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-white p-1.5 shadow-md shrink-0 flex items-center justify-center overflow-hidden"></div>
+        <div class="text-center sm:text-left flex-1">
+          <div class="text-[11px] font-mono-code uppercase tracking-wider opacity-85">Design &amp; Engineering Summary</div>
+          <p id="modal-game-tagline" class="text-base sm:text-lg font-bold leading-snug mt-0.5">Tagline</p>
+          <div class="mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <label class="cursor-pointer bg-white/95 hover:bg-white text-stone-900 text-xs font-bold px-3 py-1.5 rounded-xl shadow-sm transition inline-flex items-center gap-1.5">
+              <span>🖼️ Upload / Swap Logo</span>
+              <input type="file" accept="image/*" onchange="handleCustomLogoUpload(event)" class="hidden" />
+            </label>
+            <button id="reset-logo-btn" onclick="resetCustomGameLogo()" class="hidden bg-stone-900/75 hover:bg-stone-900 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition">
+              ↺ Reset Default
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Description & Highlights -->
+      <div class="mt-4 space-y-4">
+        <div>
+          <h3 class="text-xs font-mono-code font-bold uppercase tracking-wider text-stone-500 mb-1">Overview</h3>
+          <p id="modal-game-desc" class="text-sm text-stone-700 leading-relaxed"></p>
+        </div>
+
+        <div class="bg-[#F3ECE0] p-4 rounded-2xl border border-stone-300/70">
+          <h3 class="text-xs font-mono-code font-bold uppercase tracking-wider text-stone-600 mb-2">Key Mechanics &amp; Implementation</h3>
+          <ul id="modal-game-highlights" class="space-y-1.5 text-xs sm:text-sm text-stone-800"></ul>
+        </div>
+
+        <div id="modal-game-tags" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Prev / Next Navigation Footer -->
+      <div class="mt-6 pt-4 border-t-2 border-dashed border-stone-300 flex items-center justify-between gap-2">
+        <button onclick="navigateGameModal(-1)" class="px-4 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-900 font-bold text-xs sm:text-sm transition">
+          ◀ Previous Game
+        </button>
+        <button onclick="closeGameModal()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm transition">
+          Back to World
+        </button>
+        <button onclick="navigateGameModal(1)" class="px-4 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-900 font-bold text-xs sm:text-sm transition">
+          Next Game ▶
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 2: UI & SYSTEMS VIDEO SCREENING THEATER MODAL
+  ======================================================================== -->
+  <div id="ui-video-modal" class="hidden fixed inset-0 z-50 bg-stone-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="paper-sheet relative w-full max-w-3xl max-h-[92vh] rounded-3xl p-5 sm:p-7 overflow-y-auto paper-scroll border-2 border-stone-800/20">
+      <div class="masking-tape w-24 h-6 absolute -top-3 left-1/2 -translate-x-1/2"></div>
+
+      <div class="flex items-start justify-between gap-3 border-b-2 border-dashed border-stone-300 pb-3.5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span id="modal-ui-badge" class="px-2.5 py-0.5 rounded-full text-white font-mono-code text-xs font-bold bg-blue-600">UI REEL #01</span>
+            <span id="modal-ui-sub" class="text-xs font-mono-code font-bold text-stone-600">Unity UI Showcase</span>
+          </div>
+          <h2 id="modal-ui-title" class="text-xl sm:text-2xl font-bold text-stone-900">Summora Shop UI Works</h2>
+        </div>
+        <button onclick="closeUIVideoModal()" aria-label="Close Video Modal" class="w-9 h-9 rounded-xl bg-stone-200 hover:bg-rose-500 hover:text-white font-bold flex items-center justify-center transition shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <!-- Responsive 16:9 YouTube Embed Frame -->
+      <div class="mt-4 rounded-2xl overflow-hidden border-2 border-stone-800/20 bg-stone-950 aspect-video shadow-lg">
+        <iframe
+          id="modal-ui-iframe"
+          class="w-full h-full"
+          src=""
+          title="Unity UI Showcase Video"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <div id="modal-ui-tags" class="flex flex-wrap gap-1.5"></div>
+        <a id="modal-ui-external-link" href="https://youtu.be/9JYNkiT4s58" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition">
+          <span>▶ Open on YouTube</span>
+        </a>
+      </div>
+
+      <div class="mt-4 space-y-3">
+        <p id="modal-ui-desc" class="text-sm text-stone-700 leading-relaxed"></p>
+        <div class="bg-[#F3ECE0] p-4 rounded-2xl border border-stone-300/70">
+          <h3 class="text-xs font-mono-code font-bold uppercase tracking-wider text-stone-600 mb-2">UI Architecture &amp; Systems Breakdown</h3>
+          <ul id="modal-ui-highlights" class="space-y-1.5 text-xs sm:text-sm text-stone-800"></ul>
+        </div>
+      </div>
+
+      <div class="mt-5 pt-4 border-t-2 border-dashed border-stone-300 flex items-center justify-between gap-2">
+        <button onclick="navigateUIVideoModal(-1)" class="px-4 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-900 font-bold text-xs sm:text-sm transition">
+          ◀ Prev Reel
+        </button>
+        <button onclick="closeUIVideoModal()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm transition">
+          Done Watching
+        </button>
+        <button onclick="navigateUIVideoModal(1)" class="px-4 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-900 font-bold text-xs sm:text-sm transition">
+          Next Reel ▶
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 3: PLAYABLE 15-SECOND PAPER DODGER MINI-GAME MODAL (ZONE 4)
+  ======================================================================== -->
+  <div id="minigame-modal" class="hidden fixed inset-0 z-50 bg-stone-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="paper-sheet relative w-full max-w-xl rounded-3xl p-5 sm:p-6 border-2 border-stone-800/20">
+      <div class="masking-tape w-24 h-6 absolute -top-3 left-1/2 -translate-x-1/2"></div>
+
+      <div class="flex items-center justify-between border-b-2 border-dashed border-stone-300 pb-3 mb-3">
+        <div>
+          <span class="text-[11px] font-mono-code font-bold text-rose-600">ZONE 04 // INTERACTIVE ARCADE TEST</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Paper Dodger (15s Challenge)</h2>
+        </div>
+        <button onclick="closeMiniGameModal()" aria-label="Close Mini-Game" class="w-9 h-9 rounded-xl bg-stone-200 hover:bg-rose-500 hover:text-white font-bold flex items-center justify-center transition">
+          ✕
+        </button>
+      </div>
+
+      <!-- Score & Timer HUD -->
+      <div class="grid grid-cols-3 gap-2 mb-3 text-center">
+        <div class="bg-[#F3ECE0] py-1.5 px-2 rounded-xl border border-stone-300">
+          <div class="text-[10px] font-mono-code text-stone-500">TIME LEFT</div>
+          <div id="mg-timer" class="text-base sm:text-lg font-bold text-rose-600">15.0s</div>
+        </div>
+        <div class="bg-[#F3ECE0] py-1.5 px-2 rounded-xl border border-stone-300">
+          <div class="text-[10px] font-mono-code text-stone-500">SCORE</div>
+          <div id="mg-score" class="text-base sm:text-lg font-bold text-blue-700">0</div>
+        </div>
+        <div class="bg-[#F3ECE0] py-1.5 px-2 rounded-xl border border-stone-300">
+          <div class="text-[10px] font-mono-code text-stone-500">BEST</div>
+          <div id="mg-best" class="text-base sm:text-lg font-bold text-amber-700">0</div>
+        </div>
+      </div>
+
+      <!-- Responsive Canvas Arena -->
+      <div id="mg-canvas-wrapper" class="relative w-full h-64 sm:h-72 rounded-2xl overflow-hidden border-2 border-stone-800/25 bg-[#FAF6EE]">
+        <canvas id="mg-canvas" class="block w-full h-full"></canvas>
+
+        <!-- Start / Game Over Overlay -->
+        <div id="mg-overlay" class="absolute inset-0 bg-stone-950/55 backdrop-blur-xs flex flex-col items-center justify-center p-5 text-center text-white">
+          <h3 id="mg-overlay-title" class="text-2xl font-bold mb-1.5">Ready to Dodge?</h3>
+          <p id="mg-overlay-sub" class="text-xs sm:text-sm text-stone-200 max-w-sm mb-4">
+            Move with <strong>Arrow Keys / A-D</strong> or <strong>drag/tap</strong> inside the arena. Collect golden stars and dodge red origami darts!
+          </p>
+          <button onclick="startMiniGame()" class="bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold px-6 py-2.5 rounded-xl shadow-lg transition text-sm">
+            ▶ Start 15s Run
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 4: SEND STAMPED POSTCARD COMPOSER MODAL (ZONE 5)
+  ======================================================================== -->
+  <div id="postcard-modal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="paper-sheet relative w-full max-w-lg rounded-3xl p-5 sm:p-7 border-2 border-stone-800/20">
+      <div class="masking-tape w-24 h-6 absolute -top-3 left-1/2 -translate-x-1/2"></div>
+
+      <div class="flex items-center justify-between border-b-2 border-dashed border-stone-300 pb-3 mb-4">
+        <div>
+          <span class="text-xs font-mono-code font-bold text-blue-600">AIRMAIL DISPATCH</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Send a Postcard to Basim</h2>
+        </div>
+        <button onclick="closeModal('postcard-modal')" aria-label="Close Postcard" class="w-9 h-9 rounded-xl bg-stone-200 hover:bg-rose-500 hover:text-white font-bold flex items-center justify-center transition">
+          ✕
+        </button>
+      </div>
+
+      <form onsubmit="submitPostcard(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Your Name / Studio</label>
+          <input id="pc-name" type="text" required placeholder="e.g. Alex from Indie Studio" class="w-full px-3.5 py-2 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-blue-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Your Email</label>
+          <input id="pc-email" type="email" required placeholder="you@studio.com" class="w-full px-3.5 py-2 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-blue-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Message</label>
+          <textarea id="pc-msg" rows="3" required placeholder="Hi Basim! Loved your Unity games & UI reels..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-blue-500"></textarea>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeModal('postcard-modal')" class="px-4 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold text-xs sm:text-sm">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow">
+            ✉ Stamp &amp; Send
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 5: PRINTABLE PAPER CV / RESUME SHEET MODAL
+  ======================================================================== -->
+  <div id="resume-modal" class="hidden fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-xs flex items-center justify-center p-2 sm:p-6">
+    <div class="bg-white relative w-full max-w-3xl max-h-[92vh] rounded-3xl p-5 sm:p-8 overflow-y-auto paper-scroll border-2 border-stone-300 shadow-2xl">
+      <!-- Top Action Bar (Hidden when printing) -->
+      <div class="no-print flex items-center justify-between gap-2 pb-4 mb-4 border-b border-stone-200">
+        <span class="text-xs font-mono-code font-bold text-blue-700">PRINT-READY DEVELOPER RESUME</span>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-sm transition">
+            🖨️ Print / Save PDF
+          </button>
+          <button onclick="closeModal('resume-modal')" class="w-9 h-9 rounded-xl bg-stone-200 hover:bg-rose-500 hover:text-white font-bold flex items-center justify-center transition">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Resume Header -->
+      <div class="border-b-2 border-stone-800 pb-4 mb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight">MUHAMMED BASIM.V</h1>
+          <p class="text-sm font-bold text-blue-700">Unity Game Developer (2D / 2.5D / 3D) &amp; Game UI/UX Designer</p>
+        </div>
+        <div class="text-xs font-mono-code text-stone-600 sm:text-right space-y-0.5">
+          <div>Kerala, India</div>
+          <div>basim.gamedev@example.com</div>
+          <div>github.com/muhammedbasim-v</div>
+        </div>
+      </div>
+
+      <!-- Technical Skills -->
+      <div class="mb-4">
+        <h3 class="text-xs font-mono-code font-bold uppercase tracking-wider text-blue-700 mb-1.5">Technical Skills</h3>
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <span class="px-2.5 py-1 bg-stone-100 border border-stone-300 rounded-lg font-semibold">Unity 6 (2D / 2.5D / 3D)</span>
+          <span class="px-2.5 py-1 bg-stone-100 border border-stone-300 rounded-lg font-semibold">C# Gameplay &amp; UI Systems</span>
+          <span class="px-2.5 py-1 bg-stone-100 border border-stone-300 rounded-lg font-semibold">Unity Canvas &amp; TextMeshPro</span>
+          <span class="px-2.5 py-1 bg-stone-100 border border-stone-300 rounded-lg font-semibold">Game Feel, Physics &amp; Juice</span>
+          <span class="px-2.5 py-1 bg-stone-100 border border-stone-300 rounded-lg font-semibold">PlayerPrefs &amp; Save Architecture</span>
+          <span class="px-2.5 py-1 bg-stone-100 border border-stone-300 rounded-lg font-semibold">Python (Swayam NPTEL)</span>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <h3 class="text-xs font-mono-code font-bold uppercase tracking-wider text-blue-700 mb-1.5">Completed Games (9 Titles)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="p-2 bg-stone-50 rounded border border-stone-200">
+              <strong>1. Stack Block:</strong> Casual stacking game inspired by Perfect Stack—stack moving blocks accurately to build the tallest tower with timing and precision.
+            </div>
+            <div class="p-2 bg-stone-50 rounded border border-stone-200">
+              <strong>2. Quick Smash:</strong> 2D casual arcade game where players smash popping characters using a hammer—test your reflexes, hit the right targets while avoiding dangerous ones, and score as many points as possible.
+            </div>
+            <div class="p-2 bg-stone-50 rounded border border-stone-200">
+              <strong>3. Egg Catcher:</strong> 2D casual arcade game where players control a basket to catch eggs dropped by hens, testing reflexes and timing.
+            </div>
+            <div class="p-2 bg-stone-50 rounded border border-stone-200">
+              <strong>4. Bubble Shooter:</strong> 2D casual puzzle game where players shoot colorful bubbles to match and pop same-colored clusters and clear each level grid.
+            </div>
+            <div class="p-2 bg-stone-50 rounded border border-stone-200">
+              <strong>5. Crystal Core:</strong> 2D tower defense survival game where enemies attack the central crystal in waves—defend the crystal and survive as many waves as possible.
+            </div>
+            <div class="p-2 bg-stone-50 rounded border border-stone-200">
+              <strong>6. Escape:</strong> 2D adventure game where players explore levels, collect all hidden spirit gems, avoid enemies, and reach the exit portal before time runs out.
+            </div>
+            <div class="p-2 bg-stone-50 rounded border border-stone-200">
+              <strong>7. Endless Dodge:</strong> 2D endless survival game where players control a character and dodge falling meteors to survive as long as possible and beat their high score.
+            </div>
+            <div class="p-2 bg-stone-50 rounded border border-stone-200">
+              <strong>8. Paper Blink:</strong> 2D platformer game featuring a cute cube-shaped character jumping across platforms and activating traps to defeat enemies in a paper-art world.
+            </div>
+            <div class="p-2 bg-stone-50 rounded border border-stone-200 sm:col-span-2">
+              <strong>9. Sand Ball:</strong> 2.5D casual puzzle game inspired by Sand Balls—dig paths through the sand, avoid obstacles, and guide balls to the destination to complete each level.
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-mono-code font-bold uppercase tracking-wider text-amber-700 mb-1.5">Ongoing Projects &amp; Active Prototypes (3 Titles)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+            <div class="p-2 bg-amber-50/70 rounded border border-amber-300">
+              <strong>1. Pixel Board (WIP):</strong> Ongoing 3D puzzle game where colorful creatures collect matching pixels from a board and carry them back to their cages.
+            </div>
+            <div class="p-2 bg-amber-50/70 rounded border border-amber-300">
+              <strong>2. Ant Run (WIP):</strong> Ongoing 2.5D game combining 3D terrain with 2D decorations and environmental objects in a mixed-art visual world.
+            </div>
+            <div class="p-2 bg-amber-50/70 rounded border border-amber-300">
+              <strong>3. Cube Escape (WIP):</strong> Ongoing 3D puzzle game where players rotate a cube and guide directional arrows along clear paths to clear the cube's faces.
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-mono-code font-bold uppercase tracking-wider text-blue-700 mb-1.5">Game UI &amp; Systems Showcases (4 Video Reels)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="p-2 bg-blue-50/70 rounded border border-blue-200">
+              <strong>Summora Shop UI Works:</strong> Multi-tab store (Summora, Items, Special, Gems) with dual-currency checks &amp; confirmation modals.
+            </div>
+            <div class="p-2 bg-blue-50/70 rounded border border-blue-200">
+              <strong>Shop UI Works:</strong> Live pedestal preview cosmetics shop (Skins, Accessories, Pets, Trails) with dynamic character swapping.
+            </div>
+            <div class="p-2 bg-blue-50/70 rounded border border-blue-200">
+              <strong>MySummora UI Works:</strong> Parchment squad roster with live Element/HP/ATK/DEF inspector &amp; 3-slot Active Team equip system.
+            </div>
+            <div class="p-2 bg-blue-50/70 rounded border border-blue-200">
+              <strong>Inventory UI Works:</strong> Slot-based RPG grid inventory with stack counters, item lore inspector &amp; real-time potion usage.
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-mono-code font-bold uppercase tracking-wider text-blue-700 mb-1">Education &amp; Certifications</h3>
+          <ul class="text-xs sm:text-sm text-stone-700 list-disc pl-5 space-y-0.5">
+            <li><strong>Bachelor of Computer Applications (BCA)</strong> — St. Mary's College, Puthanangadi</li>
+            <li><strong>Game Development Specialization</strong> — EXR.games Institute</li>
+            <li><strong>Python for Data Science Certification</strong> — Swayam NPTEL</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       JAVASCRIPT: WEB AUDIO PAPER SYNTH, WORLD ENGINE, GAMES & UI CINEMA
+  ======================================================================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. WEB AUDIO API: SYNTHESIZED TACTILE PAPER SOUND EFFECTS
+    // -------------------------------------------------------------------------
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          audioCtx = new AudioContext();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleAudio() {
+      initAudio();
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('audio-toggle-btn');
+      if (btn) {
+        btn.textContent = soundEnabled ? '🔊' : '🔇';
+        btn.classList.toggle('opacity-60', !soundEnabled);
+      }
+      if (soundEnabled) playPaperRustle(0.08, 0.12);
+    }
+
+    function playPaperRustle(duration = 0.09, volume = 0.14) {
+      if (!soundEnabled) return;
+      initAudio();
+      if (!audioCtx) return;
+
+      const bufferSize = Math.floor(audioCtx.sampleRate * duration);
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.45));
+      }
+
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 1800 + Math.random() * 900;
+      filter.Q.value = 1.4;
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      noise.start();
+    }
+
+    function playJumpSound() {
+      if (!soundEnabled) return;
+      initAudio();
+      if (!audioCtx) return;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(520, audioCtx.currentTime + 0.14);
+
+      gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.16);
+    }
+
+    function playStarChime(combo = 1) {
+      if (!soundEnabled) return;
+      initAudio();
+      if (!audioCtx) return;
+
+      const baseFreq = 587.33 + Math.min(combo, 8) * 55;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(baseFreq, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.5, audioCtx.currentTime + 0.18);
+
+      gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.24);
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. PORTFOLIO DATA: 9 COMPLETED GAMES + 3 ONGOING PROJECTS + 4 UI VIDEOS
+    // -------------------------------------------------------------------------
+    const CUSTOM_LOGO_STORAGE_KEY = 'basim_papercraft_custom_logos_v1';
+    let customLogosMap = {};
+    try {
+      const saved = localStorage.getItem(CUSTOM_LOGO_STORAGE_KEY);
+      if (saved) customLogosMap = JSON.parse(saved);
+    } catch (e) {}
+
+    let activeGameIndex = 0;
+    let activeUIVideoIndex = 0;
+
+    function driveImgUrls(fileId) {
+      return {
+        primary: `https://lh3.googleusercontent.com/d/${fileId}`,
+        fallback: `https://drive.google.com/uc?export=view&id=${fileId}`
+      };
+    }
+
+    const GAMES_DATA = [
+      // --- COMPLETED GAMES (9 TITLES) ---
+      {
+        id: 'stack-block',
+        title: 'Stack Block',
+        genre: 'Casual Stacking Arcade',
+        badge: 'UNITY // CASUAL',
+        status: 'COMPLETED',
+        isOngoing: false,
+        color: '#0D9488',
+        accent: '#CCFBF1',
+        driveId: '1eovB5raJGulafEEcC-N1U-2vdHgPdZfH',
+        videoId: '1tJs8HC9G0hwaCkKLEJ3suYcCoL2rSBhE',
+        shortTag: 'Stack moving blocks accurately to build the tallest tower with timing & precision.',
+        description:
+          'Stack Block is a casual stacking game inspired by Perfect Stack. The goal is to stack moving blocks on top of each other as accurately as possible, creating the tallest tower. The game focuses on timing, precision, and simple yet engaging gameplay.',
+        highlights: [
+          'Precision one-tap block placement & overhang slicing mechanics',
+          'Escalating tower height challenge focused on timing and accuracy',
+          'Clean visual feedback, smooth color transitions & combo streaks',
+          'Simple, addictive arcade loop with persistent high-score tracking'
+        ],
+        tags: ['Unity', 'C#', 'Casual Stacking', 'Precision Timing']
+      },
+      {
+        id: 'quick-smash',
+        title: 'Quick Smash',
+        genre: '2D Casual Arcade',
+        badge: 'UNITY 2D',
+        status: 'COMPLETED',
+        isOngoing: false,
+        color: '#F59E0B',
+        accent: '#FEF3C7',
+        driveId: '1V3RUjKAVGxG9krUrqKdS6aLVjQbGGtNc',
+        videoId: '19vPbWmJ_LUAt7HGulT7pbigAGS8BWmFj',
+        shortTag: 'Smash popping characters with a hammer while avoiding dangerous targets.',
+        description:
+          'Quick Smash is a 2D casual arcade game where players smash popping characters using a hammer. Test your reflexes, react quickly, and hit the right targets while avoiding dangerous ones. The goal is to score as many points as possible.',
+        highlights: [
+          'Fast-paced hammer smash gameplay with popping targets across holes',
+          'Risk-reward target selection: hit valid targets while avoiding dangerous ones',
+          'High-score arcade chase rewarding quick reflexes and accurate hits',
+          'Snappy hit feedback, score popups & instant replayability'
+        ],
+        tags: ['Unity 2D', 'C#', 'Reflex Arcade', 'Casual']
+      },
+      {
+        id: 'egg-catcher',
+        title: 'Egg Catcher',
+        genre: '2D Casual Arcade',
+        badge: 'UNITY 2D',
+        status: 'COMPLETED',
+        isOngoing: false,
+        color: '#EA580C',
+        accent: '#FFEDD5',
+        driveId: '1wn69WU2W88E8N9rzT9zWG-JpZy-rH6s3',
+        videoId: '1M5crTu9hps84Df6pqKdUdAzaVfGiu64-',
+        shortTag: 'Control a basket to catch eggs dropped by hens before they hit the ground.',
+        description:
+          'Egg Catcher is a 2D casual arcade game where players control a basket to catch eggs dropped by hens. Test your reflexes and timing by catching as many eggs as possible while trying not to miss them.',
+        highlights: [
+          'Responsive basket movement controller tuned for fast left-right catches',
+          'Dynamic egg-dropping hens with escalating drop pace',
+          'Miss-tracking & score escalation rewarding sustained focus and timing',
+          'Bright 2D cartoon farm presentation with instant replayability'
+        ],
+        tags: ['Unity 2D', 'C#', 'Reflex Arcade', 'Casual']
+      },
+      {
+        id: 'bubble-shoot',
+        title: 'Bubble Shooter',
+        genre: '2D Casual Puzzle',
+        badge: 'UNITY 2D',
+        status: 'COMPLETED',
+        isOngoing: false,
+        color: '#2563EB',
+        accent: '#DBEAFE',
+        driveId: '1KZ8AIAJAqt8KTw7-Gut0XMNdfc7LNS1C',
+        videoId: '1HyWgiwGy8LDqZGC1B5jRBFDO9havSjaR',
+        shortTag: 'Aim carefully, match colorful bubbles & clear the grid to complete each level.',
+        description:
+          'Bubble Shooter is a 2D casual puzzle game where players shoot colorful bubbles to match and pop bubbles of the same color. Aim carefully, plan your shots, and clear the bubble grid to complete each level.',
+        highlights: [
+          'Precision aiming trajectory & wall-bank shots for strategic placement',
+          'Same-color cluster matching & grid-clearing level progression',
+          'Disconnected bubble drop cascades for high-scoring chain clears',
+          'Vibrant color-coded bubble visuals & clean puzzle UI'
+        ],
+        tags: ['Unity 2D', 'C#', 'Color-Match Puzzle', 'Level Design']
+      },
+      {
+        id: 'crystal-core',
+        title: 'Crystal Core',
+        genre: '2D Tower Defense Survival',
+        badge: 'UNITY 2D',
+        status: 'COMPLETED',
+        isOngoing: false,
+        color: '#0284C7',
+        accent: '#E0F2FE',
+        driveId: '14-IoJJyJcwivETDjxaOyxgPwp3VcQjD9',
+        videoId: '1wqoESBFblMIjuZmFIUoIRWflOcNxRyeL',
+        shortTag: 'Defend the central crystal against incoming enemy waves & survive as long as possible.',
+        description:
+          'Crystal Core is a 2D tower defense survival game where enemies attack the central crystal in waves. Defend the crystal, eliminate incoming enemies, and survive as many waves as possible.',
+        highlights: [
+          'Central Crystal Core health & defense mechanics under multi-directional assault',
+          'Escalating enemy wave spawner with increasing intensity per wave',
+          'Tactical defense & enemy elimination loop with clear wave progression HUD',
+          'Impact VFX and responsive combat feedback'
+        ],
+        tags: ['Unity 2D', 'C#', 'Tower Defense', 'Wave Survival']
+      },
+      {
+        id: 'escape',
+        title: 'Escape',
+        genre: '2D Adventure Game',
+        badge: 'UNITY 2D',
+        status: 'COMPLETED',
+        isOngoing: false,
+        color: '#16A34A',
+        accent: '#DCFCE7',
+        driveId: '1euseelCO1gKgFU7s_v1Igo4_BFfNQbiu',
+        videoId: '1RuhgonexiY0H5rmvjSsEAlG1ScgwtMo1',
+        shortTag: 'Explore levels, collect all hidden spirit gems & unlock the exit portal before time runs out.',
+        description:
+          'Escape is a 2D adventure game where players explore a level, collect all the hidden spirit gems, and find the exit portal to unlock the next level. Avoid enemies, explore the environment, and complete each level before time runs out.',
+        highlights: [
+          'Exploration-driven level design with hidden spirit gem objectives',
+          'Portal unlock mechanic requiring full spirit gem collection',
+          'Enemy patrol avoidance combined with countdown timer pressure',
+          'Multi-level progression unlocking new stages upon portal escape'
+        ],
+        tags: ['Unity 2D', 'C#', '2D Adventure', 'Exploration & Portals']
+      },
+      {
+        id: 'endless-dodge',
+        title: 'Endless Dodge',
+        genre: '2D Endless Survival',
+        badge: 'UNITY 2D',
+        status: 'COMPLETED',
+        isOngoing: false,
+        color: '#DC2626',
+        accent: '#FEE2E2',
+        driveId: '11I3GrCrLtHyIv3WSMy27p4Gr9UyFDO_Z',
+        videoId: '1dXYf1EI3Wrbu8-952olxsMz-buST9EsI',
+        shortTag: 'Dodge falling meteors and obstacles to survive as long as possible & beat your best score.',
+        description:
+          'Endless Dodge is a 2D endless survival game where players control a character and dodge falling meteors to survive as long as possible. Test your reflexes, avoid obstacles, and try to beat your highest score.',
+        highlights: [
+          'Responsive character movement tuned for tight last-second meteor dodges',
+          'Continuous falling meteor & obstacle spawner with escalating speed',
+          'Real-time survival score tracking & persistent high-score system',
+          'Snappy collision detection and instant restart flow'
+        ],
+        tags: ['Unity 2D', 'C#', 'Endless Survival', 'Reflex Arcade']
+      },
+      {
+        id: 'paper-blink',
+        title: 'Paper Blink',
+        genre: '2D Paper-Art Platformer',
+        badge: 'UNITY 2D',
+        status: 'COMPLETED',
+        isOngoing: false,
+        color: '#7C3AED',
+        accent: '#EDE9FE',
+        driveId: '17wSOY7N6BtPIMa4vO4quEDmW8n0GDvNx',
+        videoId: '1APa4nqfeBRfhsSejyaMWGXJ12YfF8srW',
+        shortTag: 'Jump across platforms, navigate obstacles & activate traps in a colorful paper-art world.',
+        description:
+          'Paper Blink is a 2D platformer game featuring a cute cube-shaped character. Players jump across platforms, navigate obstacles, and activate traps to defeat enemies while exploring a colorful paper-art world.',
+        highlights: [
+          'Cute cube-shaped character controller with crisp platforming physics',
+          'Interactive environmental traps players can trigger to defeat enemies',
+          'Handcrafted colorful paper-art aesthetic with layered world visuals',
+          'Platforming stages blending obstacle navigation and tactical trap timing'
+        ],
+        tags: ['Unity 2D', 'C#', '2D Platformer', 'Paper-Art Style']
+      },
+      {
+        id: 'sand-balls',
+        title: 'Sand Ball',
+        genre: '2.5D Casual Physics Puzzle',
+        badge: 'UNITY 2.5D',
+        status: 'COMPLETED',
+        isOngoing: false,
+        color: '#D97706',
+        accent: '#FEF3C7',
+        driveId: '1ZgUv3Ghj8y5AK0SlW5xJAGVSvCYZtSdh',
+        videoId: '17vCY23UbfDZSmcZOoaR5gRcysa38EZKt',
+        shortTag: 'Dig paths through the sand, avoid obstacles & guide balls to the destination.',
+        description:
+          'Sand Ball is a 2.5D casual puzzle game inspired by Sand Balls. Players dig paths through the sand to guide balls towards the destination. Plan the right path, avoid obstacles, and collect balls to complete each level.',
+        highlights: [
+          'Interactive touch/mouse sand-digging mechanics carving real-time paths',
+          '2.5D physics-driven ball rolling, gravity flow & obstacle avoidance',
+          'Strategic path planning to collect bonus balls and reach the goal',
+          'Level-based puzzle progression with satisfying tactile feedback'
+        ],
+        tags: ['Unity 2.5D', 'C#', 'Physics Puzzle', 'Sand Digging']
+      },
+
+      // --- ONGOING PROJECTS (3 WIP TITLES) ---
+      {
+        id: 'pixel-board',
+        title: 'Pixel Board',
+        genre: '3D Creature & Pixel Collection Puzzle',
+        badge: 'UNITY 3D // WIP #01',
+        status: 'IN DEVELOPMENT',
+        isOngoing: true,
+        color: '#4F46E5',
+        accent: '#E0E7FF',
+        driveId: '1eWFWaCCqDlEKAZuf5V06q6asNk8KkbCO',
+        videoId: '1LUFa6NV40eZbpnEYWBkJCTX5t_BeHG8I',
+        shortTag: 'Colorful creatures collect matching pixels from a 3D board & carry them back to their cages.',
+        description:
+          'Pixel Board is an ongoing 3D puzzle game where colorful creatures collect matching pixels from a board and carry them back to their cages. Players manage the collection process and help each creature complete its task.',
+        highlights: [
+          '3D board pixel-matching system paired with color-coded creatures and cages',
+          'Task and route management guiding creatures to gather and return matching pixels',
+          'Clear visual feedback for pixel collection, carrying states & cage completion',
+          'Active Unity 3D prototype under ongoing level and puzzle progression polish'
+        ],
+        tags: ['Unity 3D', 'C#', '3D Puzzle', 'WIP Prototype']
+      },
+      {
+        id: 'ant-race',
+        title: 'Ant Run',
+        genre: '2.5D Mixed-Art Environment Game',
+        badge: 'UNITY 2.5D // WIP #02',
+        status: 'IN DEVELOPMENT',
+        isOngoing: true,
+        color: '#B45309',
+        accent: '#FEF3C7',
+        driveId: '1wyxyt8PapW5wWcv6kZuhihbPYSjz56qw',
+        videoId: '1IaI6sRwcVIngJjl7t4PvCvif-_xnSLqc',
+        shortTag: 'Combines 3D terrain with 2D decorations & environmental objects in a mixed-art world.',
+        description:
+          'Ant Run is an ongoing 2.5D game that combines 3D terrain with 2D decorations and environmental objects. The game features a unique mixed-art style, blending 2D and 3D elements to create its visual world.',
+        highlights: [
+          'Hybrid 2.5D visual pipeline combining 3D terrain geometry with 2D props & decorations',
+          'Cohesive mixed-art world building with layered depth and environmental storytelling',
+          'Smooth traversal and camera framing tailored to highlight 2D/3D depth',
+          'Active Unity 2.5D prototype expanding levels and interactive environment elements'
+        ],
+        tags: ['Unity 2.5D', 'C#', 'Mixed 2D/3D Art', 'WIP Prototype']
+      },
+      {
+        id: 'cube-escape',
+        title: 'Cube Escape',
+        genre: '3D Rotating Cube & Arrow Puzzle',
+        badge: 'UNITY 3D // WIP #03',
+        status: 'IN DEVELOPMENT',
+        isOngoing: true,
+        color: '#0369A1',
+        accent: '#E0F2FE',
+        driveId: '1Prekn--JtHqPGcfvGY1gl3ZBp8ZdKoRQ',
+        videoId: '1xc5MgP6jkXnaIKXeMs3FnQpqDwybRFWd',
+        shortTag: 'Rotate a 3D cube and guide directional arrows along clear paths to clear every face.',
+        description:
+          'Cube Escape is an ongoing 3D puzzle game where players rotate a cube and solve puzzles by guiding directional arrows along clear paths. Plan each move carefully, avoid blocked paths, and clear the cube\'s faces to complete each level.',
+        highlights: [
+          'Interactive 3D cube rotation allowing players to inspect all faces before moving',
+          'Directional arrow path-clearance logic detecting blocked vs. open routes',
+          'Strategic move-planning puzzles focused on clearing every face of the cube',
+          'Active Unity 3D prototype with multi-face puzzle stage progression'
+        ],
+        tags: ['Unity 3D', 'C#', '3D Cube Puzzle', 'WIP Prototype']
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 3. UI & SYSTEMS SCREENING ROOM DATA (4 YOUTUBE VIDEOS)
+    // -------------------------------------------------------------------------
+    const UI_VIDEOS_DATA = [
+      {
+        id: 'summora-shop',
+        title: 'Summora Shop UI Works',
+        subtitle: 'Multi-Tab Store & Currency Validation',
+        badge: 'UI REEL #01',
+        youtubeId: '9JYNkiT4s58',
+        url: 'https://youtu.be/9JYNkiT4s58',
+        description:
+          'Interactive Unity Canvas shop interface featuring multi-category tabs (Summora, Items, Special, Gems), dynamic card layout, currency balance validation, and confirmation popups.',
+        highlights: [
+          'Tabbed store architecture switching dynamically between Summora, Items, Special & Gems',
+          'Real-time Gold & Gem currency checks with insufficient-funds feedback',
+          'Clean confirmation modal workflow & animated button press states'
+        ],
+        tags: ['Unity Canvas', 'C# Shop System', 'TextMeshPro', 'UI State Machine']
+      },
+      {
+        id: 'cosmetics-shop',
+        title: 'Shop UI Works',
+        subtitle: 'Live Character Pedestal & Cosmetics Preview',
+        badge: 'UI REEL #02',
+        youtubeId: 'eHQU93-gpBU',
+        url: 'https://youtu.be/eHQU93-gpBU',
+        description:
+          'Cosmetics and character customization shop featuring a live pedestal preview where players test Skins, Accessories, Pets, and Trails before purchasing or equipping.',
+        highlights: [
+          'Real-time live character preview pedestal synced with selected shop items',
+          'Category filtering across Skins, Accessories, Pets & Visual Trails',
+          'Equip / Owned / Buy button state transitions with clean visual hierarchy'
+        ],
+        tags: ['Live Preview UI', 'C# Equipment System', 'Unity UI', 'Cosmetics Store']
+      },
+      {
+        id: 'mysummora-roster',
+        title: 'MySummora UI Works',
+        subtitle: 'Creature Roster, Stat Inspector & Team Slots',
+        badge: 'UI REEL #03',
+        youtubeId: '_R857yMxlTw',
+        url: 'https://youtu.be/_R857yMxlTw',
+        description:
+          'Parchment-styled creature collection and squad management screen allowing players to inspect Element types, HP/ATK/DEF stats, and assign units into a 3-slot Active Team.',
+        highlights: [
+          'Interactive creature grid with live Element, HP, ATK & DEF stat breakdown',
+          '3-slot Active Team loadout builder with instant swap & equip feedback',
+          'Tactile parchment card layout optimized for clear readability'
+        ],
+        tags: ['Roster Management', 'Data-Driven UI', 'C# Stat System', 'Unity Canvas']
+      },
+      {
+        id: 'inventory-grid',
+        title: 'Inventory UI Works',
+        subtitle: 'Slot-Based RPG Grid & Item Lore Inspector',
+        badge: 'UI REEL #04',
+        youtubeId: 'srqc6h_cME0',
+        url: 'https://youtu.be/srqc6h_cME0',
+        description:
+          'Slot-based RPG inventory system with item stack counters, rarity highlights, right-panel item lore & stat inspection, and real-time consumable item usage.',
+        highlights: [
+          'Grid-based inventory slots with stack count badges & active selection frames',
+          'Dedicated Item Inspector panel displaying item icon, description & effects',
+          'Interactive Use / Equip actions updating stack counts in real time'
+        ],
+        tags: ['Grid Inventory', 'C# Item System', 'Tooltip / Inspector UI', 'Unity UI']
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 4. RENDER ARCADE BOOTHS, UI CINEMA & FLOOR RULER
+    // -------------------------------------------------------------------------
+    function getGameLogoSrc(game) {
+      if (customLogosMap[game.id]) return customLogosMap[game.id];
+      return driveImgUrls(game.driveId).primary;
+    }
+
+    function handleLogoError(imgEl, driveId, title) {
+      if (!imgEl.dataset.triedFallback) {
+        imgEl.dataset.triedFallback = '1';
+        imgEl.src = driveImgUrls(driveId).fallback;
+      } else {
+        imgEl.onerror = null;
+        imgEl.src = `https://placehold.co/300x300/FAF6EE/1E242B?text=${encodeURIComponent(title)}`;
+      }
+    }
+
+    function renderArcadeBooths() {
+      const container = document.getElementById('arcade-booths-container');
+      if (!container) return;
+
+      const completedGames = GAMES_DATA.filter((g) => !g.isOngoing);
+      const ongoingGames = GAMES_DATA.filter((g) => g.isOngoing);
+
+      let html = '';
+
+      // 9 Completed Game Booths
+      completedGames.forEach((game, idx) => {
+        const globalIndex = GAMES_DATA.findIndex((g) => g.id === game.id);
+        const tilt = idx % 2 === 0 ? '-rotate-1' : 'rotate-1';
+        html += `
+          <div
+            data-booth-index="${globalIndex}"
+            onclick="openGameModal(${globalIndex})"
+            class="arcade-booth cursor-pointer group relative paper-kraft p-4 rounded-3xl w-[265px] mr-7 border-2 border-amber-900/30 transition-transform duration-200 hover:-translate-y-2 ${tilt}"
+          >
+            <div class="masking-tape w-16 h-4 absolute -top-2 left-1/2 -translate-x-1/2"></div>
+            <div class="paper-sheet p-3.5 rounded-2xl flex flex-col items-center text-center relative">
+              <div class="w-full flex items-center justify-between text-[10px] font-mono-code font-bold mb-2">
+                <span class="px-2 py-0.5 rounded-full text-white" style="background:${game.color}">#0${idx + 1} SHIPPED</span>
+                <span class="text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300">PLAYED / VIDEO</span>
+              </div>
+
+              <div class="w-32 h-32 rounded-2xl bg-white p-1.5 shadow-md border border-stone-200 flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform">
+                <img
+                  src="${getGameLogoSrc(game)}"
+                  alt="${game.title} Logo"
+                  onerror="handleLogoError(this, '${game.driveId}', '${game.title.replace(/'/g, "\\'")}')"
+                  class="w-full h-full object-contain rounded-xl"
+                />
+              </div>
+
+              <h3 class="text-lg font-bold text-stone-900 mt-2.5 leading-tight">${game.title}</h3>
+              <span class="text-[11px] font-mono-code font-bold text-blue-700 mt-0.5">${game.genre}</span>
+              <p class="text-xs text-stone-600 mt-1.5 line-clamp-2 leading-snug">${game.shortTag}</p>
+
+              <div class="mt-3 w-full py-1.5 px-3 rounded-xl bg-stone-900 group-hover:bg-blue-600 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                <span>🎬 Watch &amp; Inspect</span>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      // Papercraft Divider Board between Completed Games & Ongoing Dev Lab
+      html += `
+        <div class="relative paper-sheet p-5 rounded-3xl w-[270px] mr-8 mb-4 border-2 border-dashed border-amber-600 bg-amber-50/95 transform -rotate-1 shrink-0">
+          <div class="masking-tape w-16 h-5 absolute -top-2.5 left-10 transform -rotate-3"></div>
+          <div class="inline-block bg-amber-500 text-stone-950 text-[11px] font-mono-code font-bold px-2.5 py-0.5 rounded-full mb-1.5">
+            🚧 ONGOING DEV LAB
+          </div>
+          <h3 class="text-xl font-bold text-stone-900 leading-tight">WORK IN PROGRESS (3 PROTOTYPES)</h3>
+          <p class="text-xs text-stone-700 mt-2 leading-relaxed">
+            Currently in active development in Unity—featuring 3D puzzle mechanics, mixed 2D/3D environments, and interactive gameplay clips.
+          </p>
+        </div>
+      `;
+
+      // 3 Ongoing Project Booths
+      ongoingGames.forEach((game, idx) => {
+        const globalIndex = GAMES_DATA.findIndex((g) => g.id === game.id);
+        const tilt = idx % 2 === 0 ? 'rotate-1' : '-rotate-1';
+        html += `
+          <div
+            data-booth-index="${globalIndex}"
+            onclick="openGameModal(${globalIndex})"
+            class="arcade-booth cursor-pointer group relative bg-amber-100/90 p-4 rounded-3xl w-[265px] mr-7 border-2 border-dashed border-amber-700/60 shadow-lg transition-transform duration-200 hover:-translate-y-2 ${tilt}"
+          >
+            <div class="masking-tape w-16 h-4 absolute -top-2 left-1/2 -translate-x-1/2"></div>
+            <div class="paper-sheet p-3.5 rounded-2xl flex flex-col items-center text-center relative">
+              <div class="w-full flex items-center justify-between text-[10px] font-mono-code font-bold mb-2">
+                <span class="px-2 py-0.5 rounded-full text-white" style="background:${game.color}">WIP #0${idx + 1}</span>
+                <span class="text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full border border-amber-400">🚧 ONGOING</span>
+              </div>
+
+              <div class="w-32 h-32 rounded-2xl bg-white p-1.5 shadow-md border border-stone-200 flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform">
+                <img
+                  src="${getGameLogoSrc(game)}"
+                  alt="${game.title} Logo"
+                  onerror="handleLogoError(this, '${game.driveId}', '${game.title.replace(/'/g, "\\'")}')"
+                  class="w-full h-full object-contain rounded-xl"
+                />
+              </div>
+
+              <h3 class="text-lg font-bold text-stone-900 mt-2.5 leading-tight">${game.title}</h3>
+              <span class="text-[11px] font-mono-code font-bold text-amber-700 mt-0.5">${game.genre}</span>
+              <p class="text-xs text-stone-600 mt-1.5 line-clamp-2 leading-snug">${game.shortTag}</p>
+
+              <div class="mt-3 w-full py-1.5 px-3 rounded-xl bg-amber-600 group-hover:bg-blue-600 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                <span>🎬 Preview Prototype</span>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderUICinemaBooths() {
+      const container = document.getElementById('ui-cinema-container');
+      if (!container) return;
+
+      container.innerHTML = UI_VIDEOS_DATA.map((video, idx) => {
+        const tilt = idx % 2 === 0 ? '-rotate-1' : 'rotate-1';
+        return `
+          <div
+            data-ui-index="${idx}"
+            onclick="openUIVideoModal(${idx})"
+            class="ui-reel-booth cursor-pointer group relative paper-sheet p-4 rounded-3xl w-[330px] border-2 border-stone-800/20 transition-transform duration-200 hover:-translate-y-2 ${tilt}"
+          >
+            <div class="masking-tape w-20 h-4 absolute -top-2 left-1/2 -translate-x-1/2"></div>
+
+            <div class="flex items-center justify-between text-[11px] font-mono-code font-bold mb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white">${video.badge}</span>
+              <span class="text-blue-700">YOUTUBE REEL</span>
+            </div>
+
+            <div class="relative rounded-2xl overflow-hidden aspect-video bg-stone-900 border border-stone-300 shadow-inner">
+              <img
+                src="https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg"
+                alt="${video.title}"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-95"
+              />
+              <div class="absolute inset-0 bg-stone-950/30 group-hover:bg-stone-950/15 transition flex items-center justify-center">
+                <div class="w-12 h-12 rounded-full bg-rose-600 text-white flex items-center justify-center text-lg shadow-lg group-hover:scale-110 transition-transform">
+                  ▶
+                </div>
+              </div>
+            </div>
+
+            <h3 class="text-lg font-bold text-stone-900 mt-3 leading-tight">${video.title}</h3>
+            <div class="text-xs font-mono-code font-bold text-blue-700 mt-0.5">${video.subtitle}</div>
+            <p class="text-xs text-stone-600 mt-1.5 line-clamp-2 leading-relaxed">${video.description}</p>
+
+            <div class="mt-3 w-full py-2 px-3 rounded-xl bg-blue-600 group-hover:bg-blue-700 text-white text-xs font-bold text-center transition">
+              🎬 Watch UI Showcase
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buildWorldElements() {
+      renderArcadeBooths();
+      renderUICinemaBooths();
+
+      // Build cardboard floor ruler marks
+      const ruler = document.getElementById('floor-ruler');
+      if (ruler) {
+        let ticks = '';
+        for (let i = 0; i < 260; i++) {
+          const tall = i % 5 === 0 ? 'h-4' : 'h-2';
+          ticks += `<div class="w-[1px] ${tall} bg-amber-950 mr-9 shrink-0"></div>`;
+        }
+        ruler.innerHTML = ticks;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. PLAYER TOUR GUIDE MOVEMENT, FUN JUMP & CAMERA ENGINE
+    // -------------------------------------------------------------------------
+    const WORLD_WIDTH = 10540;
+    const ZONE_TARGETS = [140, 960, 2120, 6780, 8740, 9460];
+
+    const playerState = {
+      x: 140,
+      y: 0,          // Vertical jump height above ground (px)
+      vy: 0,         // Vertical velocity for fun jump
+      vx: 0,
+      speed: 520,
+      facing: 1,
+      walkCycle: 0,
+      targetX: null, // Click-to-walk target
+      squashX: 1,
+      squashY: 1,
+      nearbyAction: null
+    };
+
+    const keysDown = {
+      left: false,
+      right: false
+    };
+
+    let cameraX = 0;
+    let lastFrameTime = performance.now();
+
+    function isAnyModalOpen() {
+      const modalIds = ['game-modal', 'ui-video-modal', 'minigame-modal', 'postcard-modal', 'resume-modal'];
+      return modalIds.some((id) => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains('hidden');
+      });
+    }
+
+    function spawnPaperDust(worldX, worldY = 0, count = 4) {
+      const layer = document.getElementById('particles-layer');
+      if (!layer) return;
+
+      for (let i = 0; i < count; i++) {
+        const puff = document.createElement('div');
+        const size = 6 + Math.random() * 6;
+        puff.style.position = 'absolute';
+        puff.style.left = `${worldX + 18 + (Math.random() - 0.5) * 24}px`;
+        puff.style.bottom = `${96 + worldY + Math.random() * 8}px`;
+        puff.style.width = `${size}px`;
+        puff.style.height = `${size}px`;
+        puff.style.backgroundColor = '#FAF6EE';
+        puff.style.border = '1.5px solid #C4A474';
+        puff.style.borderRadius = '3px';
+        puff.style.pointerEvents = 'none';
+        puff.style.transition = 'transform 0.42s ease-out, opacity 0.42s ease-out';
+        layer.appendChild(puff);
+
+        requestAnimationFrame(() => {
+          const dx = (Math.random() - 0.5) * 44;
+          const dy = -12 - Math.random() * 24;
+          const rot = (Math.random() - 0.5) * 140;
+          puff.style.transform = `translate(${dx}px, ${dy}px) rotate(${rot}deg) scale(0.4)`;
+          puff.style.opacity = '0';
+        });
+
+        setTimeout(() => puff.remove(), 450);
+      }
+    }
+
+    function triggerPlayerJump() {
+      if (isAnyModalOpen()) return;
+      // Only jump if grounded (or near ground for snappy feel)
+      if (playerState.y <= 2) {
+        playerState.vy = 620;
+        playerState.squashX = 0.82;
+        playerState.squashY = 1.22;
+        playJumpSound();
+        spawnPaperDust(playerState.x, 0, 5);
+      }
+    }
+
+    function jumpToZone(zoneIdx) {
+      initAudio();
+      playPaperRustle(0.08, 0.12);
+      const target = ZONE_TARGETS[zoneIdx] ?? 140;
+      playerState.targetX = target;
+      updateActiveZoneTab(zoneIdx);
+    }
+
+    function updateActiveZoneTab(activeIdx) {
+      document.querySelectorAll('.zone-tab').forEach((btn) => {
+        const idx = Number(btn.dataset.zoneBtn);
+        if (idx === activeIdx) {
+          btn.classList.remove('bg-[#FAF6EE]', 'text-stone-800', 'hover:bg-amber-100');
+          btn.classList.add('bg-blue-600', 'text-white', 'shadow-sm');
+        } else {
+          btn.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
+          btn.classList.add('bg-[#FAF6EE]', 'text-stone-800', 'hover:bg-amber-100');
+        }
+      });
+    }
+
+    function detectCurrentZone(x) {
+      if (x < 780) return 0;
+      if (x < 1880) return 1;
+      if (x < 6580) return 2;
+      if (x < 8560) return 3;
+      if (x < 9300) return 4;
+      return 5;
+    }
+
+    function updateNearbyInteraction() {
+      const promptEl = document.getElementById('interact-prompt');
+      const mobileInteractBtn = document.getElementById('touch-interact');
+      const charCenter = playerState.x + 24;
+
+      let closestAction = null;
+      let minDist = 145;
+
+      // Check all Arcade Booths (Zone 2)
+      document.querySelectorAll('.arcade-booth').forEach((el) => {
+        const rectLeft = el.offsetLeft + 1960;
+        const center = rectLeft + el.offsetWidth / 2;
+        const dist = Math.abs(charCenter - center);
+        if (dist < minDist) {
+          minDist = dist;
+          const idx = Number(el.dataset.boothIndex);
+          closestAction = {
+            label: `[E] Inspect ${GAMES_DATA[idx].title}`,
+            run: () => openGameModal(idx)
+          };
+        }
+      });
+
+      // Check all UI Cinema Reels (Zone 3)
+      document.querySelectorAll('.ui-reel-booth').forEach((el) => {
+        const rectLeft = el.offsetLeft + 6680;
+        const center = rectLeft + el.offsetWidth / 2;
+        const dist = Math.abs(charCenter - center);
+        if (dist < minDist) {
+          minDist = dist;
+          const idx = Number(el.dataset.uiIndex);
+          closestAction = {
+            label: `[E] Watch ${UI_VIDEOS_DATA[idx].title}`,
+            run: () => openUIVideoModal(idx)
+          };
+        }
+      });
+
+      // Check Mini-Game Booth (Zone 4)
+      const mgDist = Math.abs(charCenter - 8880);
+      if (mgDist < 190 && mgDist < minDist) {
+        minDist = mgDist;
+        closestAction = {
+          label: `[E] Play 15s Mini-Game`,
+          run: () => openMiniGameModal()
+        };
+      }
+
+      // Check Mailbox / Postcard (Zone 5)
+      const mailDist = Math.abs(charCenter - 9650);
+      if (mailDist < 220 && mailDist < minDist) {
+        minDist = mailDist;
+        closestAction = {
+          label: `[E] Send Postcard`,
+          run: () => openPostcardModal()
+        };
+      }
+
+      playerState.nearbyAction = closestAction;
+
+      if (promptEl) {
+        if (closestAction) {
+          promptEl.textContent = closestAction.label;
+          promptEl.classList.remove('bg-stone-900');
+          promptEl.classList.add('bg-blue-600');
+        } else {
+          const z = detectCurrentZone(playerState.x);
+          const zoneNames = [
+            '👋 Welcome! Walk Right ➔',
+            '📓 Zone 1: Quest Log & Skills',
+            '🕹️ Zone 2: Game Arcade',
+            '🎬 Zone 3: UI Screening Room',
+            '🎯 Zone 4: Mini-Game Booth',
+            '✉️ Zone 5: Contact & CV'
+          ];
+          promptEl.textContent = zoneNames[z];
+          promptEl.classList.remove('bg-blue-600');
+          promptEl.classList.add('bg-stone-900');
+        }
+      }
+
+      if (mobileInteractBtn) {
+        if (closestAction) {
+          mobileInteractBtn.classList.remove('hidden');
+          mobileInteractBtn.textContent = closestAction.label.replace('[E] ', '');
+        } else {
+          mobileInteractBtn.classList.add('hidden');
+        }
+      }
+    }
+
+    function triggerCurrentInteraction() {
+      if (playerState.nearbyAction && !isAnyModalOpen()) {
+        playerState.nearbyAction.run();
+      }
+    }
+
+    let lastZoneTabIdx = 0;
+
+    function mainLoop(now) {
+      const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
+      lastFrameTime = now;
+
+      if (!isAnyModalOpen()) {
+        let moveDir = 0;
+        if (keysDown.left) {
+          moveDir -= 1;
+          playerState.targetX = null;
+        }
+        if (keysDown.right) {
+          moveDir += 1;
+          playerState.targetX = null;
+        }
+
+        // Click-to-walk auto navigation
+        if (moveDir === 0 && playerState.targetX !== null) {
+          const diff = playerState.targetX - playerState.x;
+          if (Math.abs(diff) > 8) {
+            moveDir = Math.sign(diff);
+          } else {
+            playerState.x = playerState.targetX;
+            playerState.targetX = null;
+          }
+        }
+
+        playerState.vx = moveDir * playerState.speed;
+        playerState.x += playerState.vx * dt;
+        playerState.x = Math.max(40, Math.min(WORLD_WIDTH - 120, playerState.x));
+
+        if (moveDir !== 0) {
+          playerState.facing = moveDir;
+          playerState.walkCycle += dt * 14;
+        } else {
+          playerState.walkCycle = 0;
+        }
+
+        // Fun Jump Physics (Gravity & Landing Squash)
+        if (playerState.y > 0 || playerState.vy > 0) {
+          const prevY = playerState.y;
+          playerState.y += playerState.vy * dt;
+          playerState.vy -= 1750 * dt; // Crisp paper gravity
+
+          if (playerState.y <= 0 && prevY > 0) {
+            playerState.y = 0;
+            playerState.vy = 0;
+            playerState.squashX = 1.2;
+            playerState.squashY = 0.82;
+            spawnPaperDust(playerState.x, 0, 4);
+            playPaperRustle(0.06, 0.08);
+          }
+        }
+
+        // Smoothly recover squash & stretch toward 1
+        playerState.squashX += (1 - playerState.squashX) * Math.min(1, dt * 14);
+        playerState.squashY += (1 - playerState.squashY) * Math.min(1, dt * 14);
+      }
+
+      // Smooth Camera Follow
+      const viewportW = window.innerWidth;
+      const desiredCamX = Math.max(0, Math.min(WORLD_WIDTH - viewportW, playerState.x - viewportW * 0.32));
+      cameraX += (desiredCamX - cameraX) * Math.min(1, dt * 8);
+
+      const worldStage = document.getElementById('world-stage');
+      const cloudsLayer = document.getElementById('parallax-clouds');
+      const hillsLayer = document.getElementById('parallax-hills');
+
+      if (worldStage) worldStage.style.transform = `translate3d(${-cameraX}px, 0, 0)`;
+      if (cloudsLayer) cloudsLayer.style.transform = `translate3d(${-cameraX * 0.18}px, 0, 0)`;
+      if (hillsLayer) hillsLayer.style.transform = `translate3d(${-cameraX * 0.42}px, 0, 0)`;
+
+      // Update Character Position, Walk Bob, Jump Height & Leg Swing
+      const charEl = document.getElementById('player-character');
+      const legL = document.getElementById('leg-left');
+      const legR = document.getElementById('leg-right');
+
+      if (charEl) {
+        const isMoving = Math.abs(playerState.vx) > 5 && playerState.y === 0;
+        const walkBob = isMoving ? Math.abs(Math.sin(playerState.walkCycle)) * 5 : 0;
+        const tilt = isMoving ? Math.sin(playerState.walkCycle) * 5 : 0;
+        const totalY = playerState.y + walkBob;
+
+        charEl.style.left = `${playerState.x}px`;
+        charEl.style.transform = `translate3d(0, ${-totalY}px, 0) scaleX(${playerState.facing * playerState.squashX}) scaleY(${playerState.squashY}) rotate(${tilt}deg)`;
+
+        if (legL && legR) {
+          const swing = isMoving ? Math.sin(playerState.walkCycle) * 3 : (playerState.y > 0 ? -2 : 0);
+          legL.setAttribute('y', String(60 + swing));
+          legR.setAttribute('y', String(60 - swing));
+        }
+      }
+
+      // Sync active bookmark tab & nearby booth prompt
+      const currentZone = detectCurrentZone(playerState.x);
+      if (currentZone !== lastZoneTabIdx) {
+        lastZoneTabIdx = currentZone;
+        updateActiveZoneTab(currentZone);
+      }
+      updateNearbyInteraction();
+
+      requestAnimationFrame(mainLoop);
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. INPUT LISTENERS (KEYBOARD, CLICK-TO-WALK, MOBILE TOUCH)
+    // -------------------------------------------------------------------------
+    window.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+
+      if (e.key === 'Escape') {
+        closeGameModal();
+        closeUIVideoModal();
+        closeMiniGameModal();
+        closeModal('postcard-modal');
+        closeModal('resume-modal');
+        return;
+      }
+
+      if (isAnyModalOpen()) return;
+
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+        initAudio();
+        keysDown.left = true;
+      } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+        initAudio();
+        keysDown.right = true;
+      } else if (e.code === 'Space' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+        e.preventDefault();
+        initAudio();
+        triggerPlayerJump();
+      } else if (e.key === 'e' || e.key === 'E' || e.key === 'Enter') {
+        triggerCurrentInteraction();
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keysDown.left = false;
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keysDown.right = false;
+    });
+
+    function setupControls() {
+      const viewport = document.getElementById('diorama-viewport');
+      if (viewport) {
+        viewport.addEventListener('click', (e) => {
+          if (isAnyModalOpen()) return;
+          // Ignore clicks on interactive buttons, booths, or inputs
+          if (e.target.closest('button, a, input, textarea, .arcade-booth, .ui-reel-booth')) return;
+          initAudio();
+          const clickedWorldX = e.clientX + cameraX - 24;
+          playerState.targetX = Math.max(40, Math.min(WORLD_WIDTH - 120, clickedWorldX));
+          playPaperRustle(0.05, 0.08);
+        });
+      }
+
+      const touchLeft = document.getElementById('touch-left');
+      const touchRight = document.getElementById('touch-right');
+      const touchJump = document.getElementById('touch-jump');
+
+      if (touchLeft) {
+        touchLeft.addEventListener('touchstart', (e) => {
+          e.preventDefault();
+          initAudio();
+          keysDown.left = true;
+        });
+        touchLeft.addEventListener('touchend', () => (keysDown.left = false));
+        touchLeft.addEventListener('mousedown', () => (keysDown.left = true));
+        touchLeft.addEventListener('mouseup', () => (keysDown.left = false));
+      }
+
+      if (touchRight) {
+        touchRight.addEventListener('touchstart', (e) => {
+          e.preventDefault();
+          initAudio();
+          keysDown.right = true;
+        });
+        touchRight.addEventListener('touchend', () => (keysDown.right = false));
+        touchRight.addEventListener('mousedown', () => (keysDown.right = true));
+        touchRight.addEventListener('mouseup', () => (keysDown.right = false));
+      }
+
+      if (touchJump) {
+        touchJump.addEventListener('touchstart', (e) => {
+          e.preventDefault();
+          initAudio();
+          triggerPlayerJump();
+        });
+        touchJump.addEventListener('click', () => {
+          initAudio();
+          triggerPlayerJump();
+        });
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. MODALS: GAME DOSSIER, UI VIDEO THEATER, MINI-GAME, POSTCARD & CV
+    // -------------------------------------------------------------------------
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const text = document.getElementById('toast-text');
+      if (!banner || !text) return;
+      text.textContent = msg;
+      banner.classList.remove('opacity-0', 'translate-y-2');
+      banner.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(banner._hideTimer);
+      banner._hideTimer = setTimeout(() => {
+        banner.classList.remove('opacity-100', 'translate-y-0');
+        banner.classList.add('opacity-0', 'translate-y-2');
+      }, 2600);
+    }
+
+    function copyText(text, label) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      playPaperRustle(0.06, 0.1);
+      showToast(`📋 Copied ${label}: ${text}`);
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+      playPaperRustle(0.06, 0.09);
+    }
+
+    function openGameModal(idx) {
+      activeGameIndex = (idx + GAMES_DATA.length) % GAMES_DATA.length;
+      const game = GAMES_DATA[activeGameIndex];
+      const modal = document.getElementById('game-modal');
+      if (!modal) return;
+
+      keysDown.left = false;
+      keysDown.right = false;
+      playerState.targetX = null;
+
+      document.getElementById('modal-game-badge').textContent = game.badge;
+      document.getElementById('modal-game-badge').style.backgroundColor = game.color;
+      document.getElementById('modal-game-genre').textContent = game.genre;
+
+      const statusEl = document.getElementById('modal-game-status');
+      statusEl.textContent = game.status;
+      if (game.isOngoing) {
+        statusEl.className = 'text-xs font-mono-code font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-400';
+      } else {
+        statusEl.className = 'text-xs font-mono-code font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-300';
+      }
+
+      document.getElementById('modal-game-title').textContent = game.title;
+      document.getElementById('modal-game-tagline').textContent = game.shortTag;
+      document.getElementById('modal-game-desc').textContent = game.description;
+
+      const banner = document.getElementById('modal-game-banner');
+      banner.style.backgroundColor = game.color;
+
+      const artworkBox = document.getElementById('modal-game-artwork');
+      artworkBox.innerHTML = `
+        <img
+          src="${getGameLogoSrc(game)}"
+          alt="${game.title}"
+          onerror="handleLogoError(this, '${game.driveId}', '${game.title.replace(/'/g, "\\'")}')"
+          class="w-full h-full object-contain rounded-xl"
+        />
+      `;
+
+      const resetBtn = document.getElementById('reset-logo-btn');
+      if (resetBtn) {
+        resetBtn.classList.toggle('hidden', !customLogosMap[game.id]);
+      }
+
+      // Gameplay Video Embed
+      const videoIframe = document.getElementById('modal-game-video-iframe');
+      const videoExt = document.getElementById('modal-game-video-external');
+      if (videoIframe && game.videoId) {
+        videoIframe.src = `https://drive.google.com/file/d/${game.videoId}/preview`;
+      }
+      if (videoExt && game.videoId) {
+        videoExt.href = `https://drive.google.com/file/d/${game.videoId}/view?usp=sharing`;
+      }
+
+      document.getElementById('modal-game-highlights').innerHTML = game.highlights
+        .map((item) => `<li class="flex items-start gap-2"><span class="text-blue-600 font-bold">✦</span><span>${item}</span></li>`)
+        .join('');
+
+      document.getElementById('modal-game-tags').innerHTML = game.tags
+        .map((t) => `<span class="px-2.5 py-1 rounded-lg bg-stone-200 text-stone-800 font-mono-code text-xs font-bold">#${t}</span>`)
+        .join('');
+
+      modal.classList.remove('hidden');
+      playPaperRustle(0.1, 0.14);
+    }
+
+    function closeGameModal() {
+      const modal = document.getElementById('game-modal');
+      const videoIframe = document.getElementById('modal-game-video-iframe');
+      if (videoIframe) videoIframe.src = '';
+      if (modal) modal.classList.add('hidden');
+      playPaperRustle(0.06, 0.09);
+    }
+
+    function navigateGameModal(step) {
+      openGameModal(activeGameIndex + step);
+    }
+
+    function handleCustomLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const game = GAMES_DATA[activeGameIndex];
+        customLogosMap[game.id] = reader.result;
+        try {
+          localStorage.setItem(CUSTOM_LOGO_STORAGE_KEY, JSON.stringify(customLogosMap));
+        } catch (e) {}
+        renderArcadeBooths();
+        openGameModal(activeGameIndex);
+        showToast(`🖼️ Updated logo for ${game.title}!`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetCustomGameLogo() {
+      const game = GAMES_DATA[activeGameIndex];
+      delete customLogosMap[game.id];
+      try {
+        localStorage.setItem(CUSTOM_LOGO_STORAGE_KEY, JSON.stringify(customLogosMap));
+      } catch (e) {}
+      renderArcadeBooths();
+      openGameModal(activeGameIndex);
+      showToast(`↺ Restored default logo for ${game.title}`);
+    }
+
+    // UI Video Theater Modal
+    function openUIVideoModal(idx) {
+      activeUIVideoIndex = (idx + UI_VIDEOS_DATA.length) % UI_VIDEOS_DATA.length;
+      const video = UI_VIDEOS_DATA[activeUIVideoIndex];
+      const modal = document.getElementById('ui-video-modal');
+      if (!modal) return;
+
+      keysDown.left = false;
+      keysDown.right = false;
+      playerState.targetX = null;
+
+      document.getElementById('modal-ui-badge').textContent = video.badge;
+      document.getElementById('modal-ui-sub').textContent = video.subtitle;
+      document.getElementById('modal-ui-title').textContent = video.title;
+      document.getElementById('modal-ui-desc').textContent = video.description;
+      document.getElementById('modal-ui-external-link').href = video.url;
+
+      const iframe = document.getElementById('modal-ui-iframe');
+      if (iframe) {
+        iframe.src = `https://www.youtube-nocookie.com/embed/${video.youtubeId}?rel=0`;
+      }
+
+      document.getElementById('modal-ui-tags').innerHTML = video.tags
+        .map((t) => `<span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 font-mono-code text-xs font-bold">#${t}</span>`)
+        .join('');
+
+      document.getElementById('modal-ui-highlights').innerHTML = video.highlights
+        .map((h) => `<li class="flex items-start gap-2"><span class="text-rose-600 font-bold">▸</span><span>${h}</span></li>`)
+        .join('');
+
+      modal.classList.remove('hidden');
+      playPaperRustle(0.1, 0.14);
+    }
+
+    function closeUIVideoModal() {
+      const modal = document.getElementById('ui-video-modal');
+      const iframe = document.getElementById('modal-ui-iframe');
+      if (iframe) iframe.src = '';
+      if (modal) modal.classList.add('hidden');
+      playPaperRustle(0.06, 0.09);
+    }
+
+    function navigateUIVideoModal(step) {
+      openUIVideoModal(activeUIVideoIndex + step);
+    }
+
+    // Postcard & Resume Modals
+    function openPostcardModal() {
+      const modal = document.getElementById('postcard-modal');
+      if (modal) modal.classList.remove('hidden');
+      playPaperRustle(0.08, 0.12);
+    }
+
+    function submitPostcard(e) {
+      e.preventDefault();
+      const name = document.getElementById('pc-name').value.trim();
+      closeModal('postcard-modal');
+      playStarChime(3);
+      showToast(`✉️ Postcard from ${name || 'Visitor'} stamped & dispatched to Basim!`);
+      e.target.reset();
+    }
+
+    function openResumeModal() {
+      const modal = document.getElementById('resume-modal');
+      if (modal) modal.classList.remove('hidden');
+      playPaperRustle(0.08, 0.12);
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. PLAYABLE 15-SECOND PAPER DODGER MINI-GAME (ZONE 4)
+    // -------------------------------------------------------------------------
+    let mgAnimId = null;
+    let mgRunning = false;
+    let mgBestScore = 0;
+    const mgState = {
+      timeLeft: 15,
+      score: 0,
+      playerX: 0.5,
+      targetX: 0.5,
+      items: [],
+      shake: 0
+    };
+
+    function openMiniGameModal() {
+      const modal = document.getElementById('minigame-modal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      resizeMiniGameCanvas();
+      playPaperRustle(0.08, 0.12);
+    }
+
+    function closeMiniGameModal() {
+      mgRunning = false;
+      if (mgAnimId) cancelAnimationFrame(mgAnimId);
+      const modal = document.getElementById('minigame-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function resizeMiniGameCanvas() {
+      const wrapper = document.getElementById('mg-canvas-wrapper');
+      const canvas = document.getElementById('mg-canvas');
+      if (!wrapper || !canvas) return;
+      canvas.width = wrapper.clientWidth;
+      canvas.height = wrapper.clientHeight;
+    }
+
+    function startMiniGame() {
+      resizeMiniGameCanvas();
+      mgState.timeLeft = 15.0;
+      mgState.score = 0;
+      mgState.playerX = 0.5;
+      mgState.targetX = 0.5;
+      mgState.items = [];
+      mgState.shake = 0;
+      mgRunning = true;
+
+      const overlay = document.getElementById('mg-overlay');
+      if (overlay) overlay.classList.add('hidden');
+
+      let lastTime = performance.now();
+      let spawnTimer = 0;
+
+      function loop(now) {
+        if (!mgRunning) return;
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        mgState.timeLeft = Math.max(0, mgState.timeLeft - dt);
+        spawnTimer += dt;
+        if (spawnTimer > 0.32) {
+          spawnTimer = 0;
+          const isStar = Math.random() < 0.35;
+          mgState.items.push({
+            x: 0.08 + Math.random() * 0.84,
+            y: -0.05,
+            speed: 0.55 + Math.random() * 0.35,
+            type: isStar ? 'star' : 'dart'
+          });
+        }
+
+        if (keysDown.left) mgState.targetX = Math.max(0.08, mgState.targetX - dt * 1.3);
+        if (keysDown.right) mgState.targetX = Math.min(0.92, mgState.targetX + dt * 1.3);
+        mgState.playerX += (mgState.targetX - mgState.playerX) * Math.min(1, dt * 14);
+        mgState.shake = Math.max(0, mgState.shake - dt * 25);
+
+        const canvas = document.getElementById('mg-canvas');
+        if (canvas) {
+          const ctx = canvas.getContext('2d');
+          const W = canvas.width;
+          const H = canvas.height;
+
+          ctx.save();
+          if (mgState.shake > 0) {
+            ctx.translate((Math.random() - 0.5) * mgState.shake, (Math.random() - 0.5) * mgState.shake);
+          }
+
+          ctx.fillStyle = '#FAF6EE';
+          ctx.fillRect(0, 0, W, H);
+
+          // Ground strip
+          ctx.fillStyle = '#D4B483';
+          ctx.fillRect(0, H - 22, W, 22);
+
+          const px = mgState.playerX * W;
+          const py = H - 38;
+
+          // Update & draw falling items
+          for (let i = mgState.items.length - 1; i >= 0; i--) {
+            const it = mgState.items[i];
+            it.y += it.speed * dt;
+            const ix = it.x * W;
+            const iy = it.y * H;
+
+            if (it.type === 'star') {
+              ctx.fillStyle = '#F59E0B';
+              ctx.beginPath();
+              ctx.arc(ix, iy, 10, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.fillStyle = '#DC2626';
+              ctx.beginPath();
+              ctx.moveTo(ix, iy + 13);
+              ctx.lineTo(ix - 9, iy - 10);
+              ctx.lineTo(ix + 9, iy - 10);
+              ctx.closePath();
+              ctx.fill();
+            }
+
+            if (Math.hypot(ix - px, iy - py) < 24) {
+              if (it.type === 'star') {
+                mgState.score += 10;
+                playStarChime(2);
+              } else {
+                mgState.score = Math.max(0, mgState.score - 5);
+                mgState.shake = 10;
+                playPaperRustle(0.08, 0.16);
+              }
+              mgState.items.splice(i, 1);
+            } else if (it.y > 1.05) {
+              if (it.type === 'dart') mgState.score += 1;
+              mgState.items.splice(i, 1);
+            }
+          }
+
+          // Draw player paper cube
+          ctx.fillStyle = '#2563EB';
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.roundRect(px - 15, py - 15, 30, 30, 7);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.restore();
+        }
+
+        document.getElementById('mg-timer').textContent = `${mgState.timeLeft.toFixed(1)}s`;
+        document.getElementById('mg-score').textContent = String(mgState.score);
+
+        if (mgState.timeLeft <= 0) {
+          mgRunning = false;
+          if (mgState.score > mgBestScore) {
+            mgBestScore = mgState.score;
+            document.getElementById('mg-best').textContent = String(mgBestScore);
+          }
+          if (overlay) {
+            document.getElementById('mg-overlay-title').textContent = `Time's Up! Score: ${mgState.score}`;
+            document.getElementById('mg-overlay-sub').textContent = `Best Run: ${mgBestScore} pts. Want to try another 15s sprint?`;
+            overlay.classList.remove('hidden');
+          }
+          return;
+        }
+
+        mgAnimId = requestAnimationFrame(loop);
+      }
+
+      mgAnimId = requestAnimationFrame(loop);
+    }
+
+    // Pointer drag inside mini-game canvas
+    const mgCanvasEl = document.getElementById('mg-canvas');
+    if (mgCanvasEl) {
+      const updateMgPointer = (clientX) => {
+        const rect = mgCanvasEl.getBoundingClientRect();
+        mgState.targetX = Math.max(0.08, Math.min(0.92, (clientX - rect.left) / rect.width));
+      };
+      mgCanvasEl.addEventListener('mousemove', (e) => {
+        if (mgRunning) updateMgPointer(e.clientX);
+      });
+      mgCanvasEl.addEventListener('touchmove', (e) => {
+        if (mgRunning && e.touches[0]) {
+          e.preventDefault();
+          updateMgPointer(e.touches[0].clientX);
+        }
+      }, { passive: false });
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. BOOTSTRAP PORTFOLIO WORLD ON LOAD
+    // -------------------------------------------------------------------------
+    window.addEventListener('load', () => {
+      buildWorldElements();
+      setupControls();
+      lastFrameTime = performance.now();
+      requestAnimationFrame(mainLoop);
+    });
+  </script>
+</body>
+</html>
