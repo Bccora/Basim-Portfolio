@@ -177,10 +177,7 @@
         3. UI Cinema (4 Videos)
       </button>
       <button onclick="jumpToZone(4)" data-zone-btn="4" class="zone-tab px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-[#FAF6EE] text-stone-800 hover:bg-amber-100 whitespace-nowrap">
-        4. Mini-Game
-      </button>
-      <button onclick="jumpToZone(5)" data-zone-btn="5" class="zone-tab px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-[#FAF6EE] text-stone-800 hover:bg-amber-100 whitespace-nowrap">
-        5. Contact
+        4. Contact
       </button>
     </nav>
 
@@ -282,7 +279,7 @@
     </div>
 
     <!-- MAIN WORLD STAGE (Moves horizontally with cameraX) -->
-    <div id="world-stage" class="absolute top-0 left-0 h-full will-change-transform" style="width: 10540px;">
+    <div id="world-stage" class="absolute top-0 left-0 h-full will-change-transform" style="width: 9700px;">
 
       <!-- ===================================================================
            ZONE 0 (x: 80 to 720) — SPAWN CARD & INTRO BANNER
@@ -302,7 +299,7 @@
             Unity Game Developer (2D / 2.5D / 3D) &amp; Game UI/UX Designer
           </p>
           <p class="text-xs sm:text-sm text-stone-600 mt-2.5 leading-relaxed">
-            Welcome to my interactive cardstock portfolio! Walk your paper guide right (or click any tab/booth) to explore my <strong>9 Shipped Games</strong>, <strong>3 Ongoing Prototypes</strong>, <strong>4 Unity UI Video Reels</strong>, and a playable <strong>Mini-Game Booth</strong>.
+            Welcome to my interactive cardstock portfolio! Walk your paper guide right (or click any tab/booth) to explore my <strong>9 Shipped Games</strong>, <strong>3 Ongoing Prototypes</strong>, and <strong>4 Unity UI Video Reels</strong>.
           </p>
 
           <div class="mt-4 pt-3 border-t border-dashed border-stone-300 flex flex-wrap items-center gap-2 text-[11px] font-mono-code text-stone-700">
@@ -418,36 +415,9 @@
       </section>
 
       <!-- ===================================================================
-           ZONE 4 (x: 8660 to 9280) — PLAYABLE MINI-GAME BOOTH
+           ZONE 4 (x: 8660 to 9560) — CONTACT & FOLDED PAPER MAILBOX
       ==================================================================== -->
-      <section id="zone-4" class="absolute bottom-24 left-[8660px] flex items-end">
-        <div id="minigame-booth" class="relative paper-kraft p-5 sm:p-6 rounded-3xl w-[360px] sm:w-[440px] border-2 border-amber-900/30">
-          <div class="masking-tape w-20 h-5 absolute -top-2.5 left-10 transform -rotate-3"></div>
-          <div class="masking-tape w-20 h-5 absolute -top-2.5 right-10 transform rotate-3"></div>
-
-          <div class="paper-sheet p-5 rounded-2xl text-center relative overflow-hidden">
-            <div class="inline-block bg-rose-500 text-white text-xs font-mono-code font-bold px-3 py-1 rounded-full mb-2 shadow-sm animate-pulse-badge">
-              ★ ZONE 04 // PLAYABLE DEMO BOOTH
-            </div>
-            <h2 class="text-2xl font-bold text-stone-900">PAPER DODGER: JUICE TEST</h2>
-            <p class="text-xs sm:text-sm text-stone-600 mt-1.5">
-              Experience Basim's signature game feel! Dodge incoming origami darts for 15 seconds with squash-and-stretch physics &amp; screen shake.
-            </p>
-
-            <div class="mt-4 flex flex-col sm:flex-row items-center justify-center gap-2.5">
-              <button onclick="openMiniGameModal()" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 active:translate-y-0.5 text-white font-bold px-5 py-2.5 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm">
-                <span>▶ Play 15s Mini-Game</span>
-              </button>
-              <span class="text-xs font-mono-code text-stone-500">or Press [E] nearby</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           ZONE 5 (x: 9400 to 10360) — CONTACT & FOLDED PAPER MAILBOX
-      ==================================================================== -->
-      <section id="zone-5" class="absolute bottom-24 left-[9400px] flex items-end gap-6 sm:gap-8">
+      <section id="zone-4" class="absolute bottom-24 left-[8660px] flex items-end gap-6 sm:gap-8">
 
         <!-- Folded Paper Mailbox -->
         <div class="flex flex-col items-center">
@@ -463,13 +433,13 @@
         </div>
 
         <!-- Stamped Postcard & Recruiter Action Card -->
-        <div class="relative paper-sheet w-[355px] sm:w-[475px] p-5 sm:p-6 rounded-2xl border-2 border-stone-800/15">
+        <div class="relative paper-sheet w-[355px] sm:w-[495px] p-5 sm:p-6 rounded-2xl border-2 border-stone-800/15">
           <div class="masking-tape w-20 h-5 absolute -top-2.5 left-12 transform -rotate-2"></div>
 
           <!-- Postcard Header & Stamp -->
           <div class="flex items-start justify-between gap-3 border-b-2 border-dashed border-stone-300 pb-3 mb-3">
             <div>
-              <span class="text-xs font-mono-code font-bold text-blue-600">ZONE 05 // DISPATCH</span>
+              <span class="text-xs font-mono-code font-bold text-blue-600">ZONE 04 // DISPATCH</span>
               <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Let's Build Great Games!</h2>
               <p class="text-xs sm:text-sm text-stone-600">Open to Unity Game Developer &amp; Game UI Designer roles, internships &amp; indie collaborations.</p>
             </div>
@@ -480,34 +450,24 @@
             </div>
           </div>
 
-          <!-- Quick Contact Copy Pills -->
-          <div class="space-y-2 mb-4">
-            <div class="flex items-center justify-between bg-[#F3ECE0] px-3 py-2 rounded-xl border border-stone-300/70">
+          <!-- Quick Contact Copy Pills (Email & LinkedIn Only) -->
+          <div class="space-y-2.5 mb-4">
+            <div class="flex items-center justify-between gap-2 bg-[#F3ECE0] px-3 py-2.5 rounded-xl border border-stone-300/70">
               <div class="text-xs sm:text-sm truncate">
                 <span class="font-bold text-stone-700">Email:</span>
-                <span class="font-mono-code text-blue-700 ml-1">basim.gamedev@example.com</span>
+                <a href="mailto:basimvt21@gmail.com" class="font-mono-code text-blue-700 hover:underline ml-1">basimvt21@gmail.com</a>
               </div>
-              <button onclick="copyText('basim.gamedev@example.com', 'Email address')" class="text-xs font-bold bg-white hover:bg-blue-50 text-blue-700 px-2.5 py-1 rounded-lg border border-blue-200 shadow-sm shrink-0">
+              <button onclick="copyText('basimvt21@gmail.com', 'Email address')" class="text-xs font-bold bg-white hover:bg-blue-50 text-blue-700 px-2.5 py-1 rounded-lg border border-blue-200 shadow-sm shrink-0">
                 Copy
               </button>
             </div>
 
-            <div class="flex items-center justify-between bg-[#F3ECE0] px-3 py-2 rounded-xl border border-stone-300/70">
+            <div class="flex items-center justify-between gap-2 bg-[#F3ECE0] px-3 py-2.5 rounded-xl border border-stone-300/70">
               <div class="text-xs sm:text-sm truncate">
-                <span class="font-bold text-stone-700">GitHub:</span>
-                <span class="font-mono-code text-stone-800 ml-1">github.com/muhammedbasim-v</span>
+                <span class="font-bold text-stone-700">LinkedIn:</span>
+                <a href="https://www.linkedin.com/in/basim-v-2a94b4414" target="_blank" rel="noopener noreferrer" class="font-mono-code text-blue-700 hover:underline ml-1">www.linkedin.com/in/basim-v-2a94b4414</a>
               </div>
-              <button onclick="copyText('https://github.com/muhammedbasim-v', 'GitHub link')" class="text-xs font-bold bg-white hover:bg-blue-50 text-blue-700 px-2.5 py-1 rounded-lg border border-blue-200 shadow-sm shrink-0">
-                Copy
-              </button>
-            </div>
-
-            <div class="flex items-center justify-between bg-[#F3ECE0] px-3 py-2 rounded-xl border border-stone-300/70">
-              <div class="text-xs sm:text-sm truncate">
-                <span class="font-bold text-stone-700">itch.io:</span>
-                <span class="font-mono-code text-stone-800 ml-1">muhammedbasim.itch.io</span>
-              </div>
-              <button onclick="copyText('https://muhammedbasim.itch.io', 'itch.io link')" class="text-xs font-bold bg-white hover:bg-blue-50 text-blue-700 px-2.5 py-1 rounded-lg border border-blue-200 shadow-sm shrink-0">
+              <button onclick="copyText('https://www.linkedin.com/in/basim-v-2a94b4414', 'LinkedIn profile')" class="text-xs font-bold bg-white hover:bg-blue-50 text-blue-700 px-2.5 py-1 rounded-lg border border-blue-200 shadow-sm shrink-0">
                 Copy
               </button>
             </div>
@@ -778,58 +738,7 @@
   </div>
 
   <!-- =======================================================================
-       MODAL 3: PLAYABLE 15-SECOND PAPER DODGER MINI-GAME MODAL (ZONE 4)
-  ======================================================================== -->
-  <div id="minigame-modal" class="hidden fixed inset-0 z-50 bg-stone-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
-    <div class="paper-sheet relative w-full max-w-xl rounded-3xl p-5 sm:p-6 border-2 border-stone-800/20">
-      <div class="masking-tape w-24 h-6 absolute -top-3 left-1/2 -translate-x-1/2"></div>
-
-      <div class="flex items-center justify-between border-b-2 border-dashed border-stone-300 pb-3 mb-3">
-        <div>
-          <span class="text-[11px] font-mono-code font-bold text-rose-600">ZONE 04 // INTERACTIVE ARCADE TEST</span>
-          <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Paper Dodger (15s Challenge)</h2>
-        </div>
-        <button onclick="closeMiniGameModal()" aria-label="Close Mini-Game" class="w-9 h-9 rounded-xl bg-stone-200 hover:bg-rose-500 hover:text-white font-bold flex items-center justify-center transition">
-          ✕
-        </button>
-      </div>
-
-      <!-- Score & Timer HUD -->
-      <div class="grid grid-cols-3 gap-2 mb-3 text-center">
-        <div class="bg-[#F3ECE0] py-1.5 px-2 rounded-xl border border-stone-300">
-          <div class="text-[10px] font-mono-code text-stone-500">TIME LEFT</div>
-          <div id="mg-timer" class="text-base sm:text-lg font-bold text-rose-600">15.0s</div>
-        </div>
-        <div class="bg-[#F3ECE0] py-1.5 px-2 rounded-xl border border-stone-300">
-          <div class="text-[10px] font-mono-code text-stone-500">SCORE</div>
-          <div id="mg-score" class="text-base sm:text-lg font-bold text-blue-700">0</div>
-        </div>
-        <div class="bg-[#F3ECE0] py-1.5 px-2 rounded-xl border border-stone-300">
-          <div class="text-[10px] font-mono-code text-stone-500">BEST</div>
-          <div id="mg-best" class="text-base sm:text-lg font-bold text-amber-700">0</div>
-        </div>
-      </div>
-
-      <!-- Responsive Canvas Arena -->
-      <div id="mg-canvas-wrapper" class="relative w-full h-64 sm:h-72 rounded-2xl overflow-hidden border-2 border-stone-800/25 bg-[#FAF6EE]">
-        <canvas id="mg-canvas" class="block w-full h-full"></canvas>
-
-        <!-- Start / Game Over Overlay -->
-        <div id="mg-overlay" class="absolute inset-0 bg-stone-950/55 backdrop-blur-xs flex flex-col items-center justify-center p-5 text-center text-white">
-          <h3 id="mg-overlay-title" class="text-2xl font-bold mb-1.5">Ready to Dodge?</h3>
-          <p id="mg-overlay-sub" class="text-xs sm:text-sm text-stone-200 max-w-sm mb-4">
-            Move with <strong>Arrow Keys / A-D</strong> or <strong>drag/tap</strong> inside the arena. Collect golden stars and dodge red origami darts!
-          </p>
-          <button onclick="startMiniGame()" class="bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold px-6 py-2.5 rounded-xl shadow-lg transition text-sm">
-            ▶ Start 15s Run
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =======================================================================
-       MODAL 4: SEND STAMPED POSTCARD COMPOSER MODAL (ZONE 5)
+       MODAL 3: SEND STAMPED POSTCARD COMPOSER MODAL (ZONE 4)
   ======================================================================== -->
   <div id="postcard-modal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
     <div class="paper-sheet relative w-full max-w-lg rounded-3xl p-5 sm:p-7 border-2 border-stone-800/20">
@@ -896,8 +805,8 @@
         </div>
         <div class="text-xs font-mono-code text-stone-600 sm:text-right space-y-0.5">
           <div>Kerala, India</div>
-          <div>basim.gamedev@example.com</div>
-          <div>github.com/muhammedbasim-v</div>
+          <div>basimvt21@gmail.com</div>
+          <div>www.linkedin.com/in/basim-v-2a94b4414</div>
         </div>
       </div>
 
@@ -1640,8 +1549,8 @@
     // -------------------------------------------------------------------------
     // 5. PLAYER TOUR GUIDE MOVEMENT, FUN JUMP & CAMERA ENGINE
     // -------------------------------------------------------------------------
-    const WORLD_WIDTH = 10540;
-    const ZONE_TARGETS = [140, 960, 2120, 6780, 8740, 9460];
+    const WORLD_WIDTH = 9700;
+    const ZONE_TARGETS = [140, 960, 2120, 6780, 8720];
 
     const playerState = {
       x: 140,
@@ -1666,7 +1575,7 @@
     let lastFrameTime = performance.now();
 
     function isAnyModalOpen() {
-      const modalIds = ['game-modal', 'ui-video-modal', 'minigame-modal', 'postcard-modal', 'resume-modal'];
+      const modalIds = ['game-modal', 'ui-video-modal', 'postcard-modal', 'resume-modal'];
       return modalIds.some((id) => {
         const el = document.getElementById(id);
         return el && !el.classList.contains('hidden');
@@ -1742,8 +1651,7 @@
       if (x < 1880) return 1;
       if (x < 6580) return 2;
       if (x < 8560) return 3;
-      if (x < 9300) return 4;
-      return 5;
+      return 4;
     }
 
     function updateNearbyInteraction() {
@@ -1784,19 +1692,9 @@
         }
       });
 
-      // Check Mini-Game Booth (Zone 4)
-      const mgDist = Math.abs(charCenter - 8880);
-      if (mgDist < 190 && mgDist < minDist) {
-        minDist = mgDist;
-        closestAction = {
-          label: `[E] Play 15s Mini-Game`,
-          run: () => openMiniGameModal()
-        };
-      }
-
-      // Check Mailbox / Postcard (Zone 5)
-      const mailDist = Math.abs(charCenter - 9650);
-      if (mailDist < 220 && mailDist < minDist) {
+      // Check Mailbox / Postcard (Zone 4)
+      const mailDist = Math.abs(charCenter - 8920);
+      if (mailDist < 230 && mailDist < minDist) {
         minDist = mailDist;
         closestAction = {
           label: `[E] Send Postcard`,
@@ -1818,8 +1716,7 @@
             '📓 Zone 1: Quest Log & Skills',
             '🕹️ Zone 2: Game Arcade',
             '🎬 Zone 3: UI Screening Room',
-            '🎯 Zone 4: Mini-Game Booth',
-            '✉️ Zone 5: Contact & CV'
+            '✉️ Zone 4: Contact & CV'
           ];
           promptEl.textContent = zoneNames[z];
           promptEl.classList.remove('bg-blue-600');
@@ -1957,7 +1854,6 @@
       if (e.key === 'Escape') {
         closeGameModal();
         closeUIVideoModal();
-        closeMiniGameModal();
         closeModal('postcard-modal');
         closeModal('resume-modal');
         return;
@@ -2247,196 +2143,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 8. PLAYABLE 15-SECOND PAPER DODGER MINI-GAME (ZONE 4)
-    // -------------------------------------------------------------------------
-    let mgAnimId = null;
-    let mgRunning = false;
-    let mgBestScore = 0;
-    const mgState = {
-      timeLeft: 15,
-      score: 0,
-      playerX: 0.5,
-      targetX: 0.5,
-      items: [],
-      shake: 0
-    };
-
-    function openMiniGameModal() {
-      const modal = document.getElementById('minigame-modal');
-      if (!modal) return;
-      modal.classList.remove('hidden');
-      resizeMiniGameCanvas();
-      playPaperRustle(0.08, 0.12);
-    }
-
-    function closeMiniGameModal() {
-      mgRunning = false;
-      if (mgAnimId) cancelAnimationFrame(mgAnimId);
-      const modal = document.getElementById('minigame-modal');
-      if (modal) modal.classList.add('hidden');
-    }
-
-    function resizeMiniGameCanvas() {
-      const wrapper = document.getElementById('mg-canvas-wrapper');
-      const canvas = document.getElementById('mg-canvas');
-      if (!wrapper || !canvas) return;
-      canvas.width = wrapper.clientWidth;
-      canvas.height = wrapper.clientHeight;
-    }
-
-    function startMiniGame() {
-      resizeMiniGameCanvas();
-      mgState.timeLeft = 15.0;
-      mgState.score = 0;
-      mgState.playerX = 0.5;
-      mgState.targetX = 0.5;
-      mgState.items = [];
-      mgState.shake = 0;
-      mgRunning = true;
-
-      const overlay = document.getElementById('mg-overlay');
-      if (overlay) overlay.classList.add('hidden');
-
-      let lastTime = performance.now();
-      let spawnTimer = 0;
-
-      function loop(now) {
-        if (!mgRunning) return;
-        const dt = Math.min((now - lastTime) / 1000, 0.05);
-        lastTime = now;
-
-        mgState.timeLeft = Math.max(0, mgState.timeLeft - dt);
-        spawnTimer += dt;
-        if (spawnTimer > 0.32) {
-          spawnTimer = 0;
-          const isStar = Math.random() < 0.35;
-          mgState.items.push({
-            x: 0.08 + Math.random() * 0.84,
-            y: -0.05,
-            speed: 0.55 + Math.random() * 0.35,
-            type: isStar ? 'star' : 'dart'
-          });
-        }
-
-        if (keysDown.left) mgState.targetX = Math.max(0.08, mgState.targetX - dt * 1.3);
-        if (keysDown.right) mgState.targetX = Math.min(0.92, mgState.targetX + dt * 1.3);
-        mgState.playerX += (mgState.targetX - mgState.playerX) * Math.min(1, dt * 14);
-        mgState.shake = Math.max(0, mgState.shake - dt * 25);
-
-        const canvas = document.getElementById('mg-canvas');
-        if (canvas) {
-          const ctx = canvas.getContext('2d');
-          const W = canvas.width;
-          const H = canvas.height;
-
-          ctx.save();
-          if (mgState.shake > 0) {
-            ctx.translate((Math.random() - 0.5) * mgState.shake, (Math.random() - 0.5) * mgState.shake);
-          }
-
-          ctx.fillStyle = '#FAF6EE';
-          ctx.fillRect(0, 0, W, H);
-
-          // Ground strip
-          ctx.fillStyle = '#D4B483';
-          ctx.fillRect(0, H - 22, W, 22);
-
-          const px = mgState.playerX * W;
-          const py = H - 38;
-
-          // Update & draw falling items
-          for (let i = mgState.items.length - 1; i >= 0; i--) {
-            const it = mgState.items[i];
-            it.y += it.speed * dt;
-            const ix = it.x * W;
-            const iy = it.y * H;
-
-            if (it.type === 'star') {
-              ctx.fillStyle = '#F59E0B';
-              ctx.beginPath();
-              ctx.arc(ix, iy, 10, 0, Math.PI * 2);
-              ctx.fill();
-            } else {
-              ctx.fillStyle = '#DC2626';
-              ctx.beginPath();
-              ctx.moveTo(ix, iy + 13);
-              ctx.lineTo(ix - 9, iy - 10);
-              ctx.lineTo(ix + 9, iy - 10);
-              ctx.closePath();
-              ctx.fill();
-            }
-
-            if (Math.hypot(ix - px, iy - py) < 24) {
-              if (it.type === 'star') {
-                mgState.score += 10;
-                playStarChime(2);
-              } else {
-                mgState.score = Math.max(0, mgState.score - 5);
-                mgState.shake = 10;
-                playPaperRustle(0.08, 0.16);
-              }
-              mgState.items.splice(i, 1);
-            } else if (it.y > 1.05) {
-              if (it.type === 'dart') mgState.score += 1;
-              mgState.items.splice(i, 1);
-            }
-          }
-
-          // Draw player paper cube
-          ctx.fillStyle = '#2563EB';
-          ctx.strokeStyle = '#FFFFFF';
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.roundRect(px - 15, py - 15, 30, 30, 7);
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.restore();
-        }
-
-        document.getElementById('mg-timer').textContent = `${mgState.timeLeft.toFixed(1)}s`;
-        document.getElementById('mg-score').textContent = String(mgState.score);
-
-        if (mgState.timeLeft <= 0) {
-          mgRunning = false;
-          if (mgState.score > mgBestScore) {
-            mgBestScore = mgState.score;
-            document.getElementById('mg-best').textContent = String(mgBestScore);
-          }
-          if (overlay) {
-            document.getElementById('mg-overlay-title').textContent = `Time's Up! Score: ${mgState.score}`;
-            document.getElementById('mg-overlay-sub').textContent = `Best Run: ${mgBestScore} pts. Want to try another 15s sprint?`;
-            overlay.classList.remove('hidden');
-          }
-          return;
-        }
-
-        mgAnimId = requestAnimationFrame(loop);
-      }
-
-      mgAnimId = requestAnimationFrame(loop);
-    }
-
-    // Pointer drag inside mini-game canvas
-    const mgCanvasEl = document.getElementById('mg-canvas');
-    if (mgCanvasEl) {
-      const updateMgPointer = (clientX) => {
-        const rect = mgCanvasEl.getBoundingClientRect();
-        mgState.targetX = Math.max(0.08, Math.min(0.92, (clientX - rect.left) / rect.width));
-      };
-      mgCanvasEl.addEventListener('mousemove', (e) => {
-        if (mgRunning) updateMgPointer(e.clientX);
-      });
-      mgCanvasEl.addEventListener('touchmove', (e) => {
-        if (mgRunning && e.touches[0]) {
-          e.preventDefault();
-          updateMgPointer(e.touches[0].clientX);
-        }
-      }, { passive: false });
-    }
-
-    // -------------------------------------------------------------------------
-    // 9. BOOTSTRAP PORTFOLIO WORLD ON LOAD
+    // 8. BOOTSTRAP PORTFOLIO WORLD ON LOAD
     // -------------------------------------------------------------------------
     window.addEventListener('load', () => {
       buildWorldElements();
