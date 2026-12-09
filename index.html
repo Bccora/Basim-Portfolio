@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Muhammed Basim.v — Papercraft Game Dev & UI Portfolio</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
@@ -298,6 +299,9 @@
           <p class="text-xs sm:text-sm font-mono-code font-bold text-blue-700 mt-1">
             Unity Game Developer (2D / 2.5D / 3D) &amp; Game UI/UX Designer
           </p>
+          <p class="text-xs font-mono-code font-semibold text-stone-600 mt-1">
+            📍 Perinthalmanna, Malappuram
+          </p>
           <p class="text-xs sm:text-sm text-stone-600 mt-2.5 leading-relaxed">
             Welcome to my interactive cardstock portfolio! Walk your paper guide right (or click any tab/booth) to explore my <strong>9 Shipped Games</strong>, <strong>3 Ongoing Prototypes</strong>, and <strong>4 Unity UI Video Reels</strong>.
           </p>
@@ -440,19 +444,18 @@
           <div class="flex items-start justify-between gap-3 border-b-2 border-dashed border-stone-300 pb-3 mb-3">
             <div>
               <span class="text-xs font-mono-code font-bold text-blue-600">ZONE 04 // DISPATCH</span>
-              <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Let's Build Great Games!</h2>
-              <p class="text-xs sm:text-sm text-stone-600">Open to Unity Game Developer &amp; Game UI Designer roles, internships &amp; indie collaborations.</p>
+              <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Get In Touch</h2>
+              <p class="text-xs font-mono-code font-semibold text-stone-600 mt-0.5">📍 Perinthalmanna, Malappuram</p>
             </div>
-            <!-- Postage Stamp -->
-            <div class="w-16 h-16 bg-amber-100 border-2 border-dashed border-rose-400 rounded-lg p-1 flex flex-col items-center justify-center shrink-0 transform rotate-3 shadow-sm text-center">
-              <span class="text-lg leading-none">🎮</span>
-              <span class="text-[8px] font-mono-code font-bold text-rose-700 leading-tight mt-0.5">KERALA<br>INDIA</span>
+            <div class="w-14 h-16 rounded-xl bg-amber-100 border-2 border-dashed border-amber-500 flex flex-col items-center justify-center text-center p-1 shrink-0 transform rotate-3">
+              <span class="text-lg">📮</span>
+              <span class="text-[8px] font-mono-code font-bold text-amber-900 leading-tight">UNITY<br/>DEV</span>
             </div>
           </div>
 
-          <!-- Quick Contact Copy Pills (Email & LinkedIn Only) -->
-          <div class="space-y-2.5 mb-4">
-            <div class="flex items-center justify-between gap-2 bg-[#F3ECE0] px-3 py-2.5 rounded-xl border border-stone-300/70">
+          <!-- Quick Contact Copy Pills (Email, WhatsApp & LinkedIn) -->
+          <div class="space-y-2 mb-4">
+            <div class="flex items-center justify-between gap-2 bg-[#F3ECE0] px-3 py-2 rounded-xl border border-stone-300/70">
               <div class="text-xs sm:text-sm truncate">
                 <span class="font-bold text-stone-700">Email:</span>
                 <a href="mailto:basimvt21@gmail.com" class="font-mono-code text-blue-700 hover:underline ml-1">basimvt21@gmail.com</a>
@@ -462,7 +465,17 @@
               </button>
             </div>
 
-            <div class="flex items-center justify-between gap-2 bg-[#F3ECE0] px-3 py-2.5 rounded-xl border border-stone-300/70">
+            <div class="flex items-center justify-between gap-2 bg-[#F3ECE0] px-3 py-2 rounded-xl border border-stone-300/70">
+              <div class="text-xs sm:text-sm truncate">
+                <span class="font-bold text-stone-700">WhatsApp:</span>
+                <a href="https://wa.me/918075690648" target="_blank" rel="noopener noreferrer" class="font-mono-code text-emerald-700 hover:underline ml-1">+91 8075690648</a>
+              </div>
+              <button onclick="copyText('+91 8075690648', 'WhatsApp number')" class="text-xs font-bold bg-white hover:bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg border border-emerald-200 shadow-sm shrink-0">
+                Copy
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 bg-[#F3ECE0] px-3 py-2 rounded-xl border border-stone-300/70">
               <div class="text-xs sm:text-sm truncate">
                 <span class="font-bold text-stone-700">LinkedIn:</span>
                 <a href="https://www.linkedin.com/in/basim-v-2a94b4414" target="_blank" rel="noopener noreferrer" class="font-mono-code text-blue-700 hover:underline ml-1">www.linkedin.com/in/basim-v-2a94b4414</a>
@@ -785,10 +798,13 @@
   <div id="resume-modal" class="hidden fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-xs flex items-center justify-center p-2 sm:p-6">
     <div class="bg-white relative w-full max-w-3xl max-h-[92vh] rounded-3xl p-5 sm:p-8 overflow-y-auto paper-scroll border-2 border-stone-300 shadow-2xl">
       <!-- Top Action Bar (Hidden when printing) -->
-      <div class="no-print flex items-center justify-between gap-2 pb-4 mb-4 border-b border-stone-200">
-        <span class="text-xs font-mono-code font-bold text-blue-700">PRINT-READY DEVELOPER RESUME</span>
+      <div class="no-print flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-stone-200">
+        <span class="text-xs font-mono-code font-bold text-blue-700">A4 RESUME // MUHAMMED_BASIM_V.PDF</span>
         <div class="flex items-center gap-2">
-          <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-sm transition">
+          <button id="portfolio-download-pdf-btn" onclick="downloadPortfolioCVPDF()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow-sm transition">
+            ⬇️ Download PDF
+          </button>
+          <button onclick="window.print()" class="bg-stone-700 hover:bg-stone-800 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow-sm transition">
             🖨️ Print / Save PDF
           </button>
           <button onclick="closeModal('resume-modal')" class="w-9 h-9 rounded-xl bg-stone-200 hover:bg-rose-500 hover:text-white font-bold flex items-center justify-center transition">
@@ -797,106 +813,161 @@
         </div>
       </div>
 
-      <!-- Resume Header -->
-      <div class="border-b-2 border-stone-800 pb-4 mb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-        <div>
-          <h1 class="text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight">MUHAMMED BASIM.V</h1>
-          <p class="text-sm font-bold text-blue-700">Unity Game Developer (2D / 2.5D / 3D) &amp; Game UI/UX Designer</p>
+      <!-- Printable A4 Sheet Content -->
+      <div id="portfolio-cv-sheet" class="bg-white text-stone-900">
+        <!-- Resume Header with Profile Photo -->
+        <div class="border-b-2 border-stone-900 pb-3.5 mb-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-stone-900 shadow-sm shrink-0 bg-stone-100">
+              <img
+                crossorigin="anonymous"
+                src="https://lh3.googleusercontent.com/d/1qQLHBEzOi3h8v2V51rBSwaf-DPOgf8NZ"
+                onerror="if(!this.dataset.f){this.dataset.f='1';this.src='https://drive.google.com/uc?export=view&id=1qQLHBEzOi3h8v2V51rBSwaf-DPOgf8NZ';}else{this.onerror=null;this.src='https://placehold.co/240x240/F1F5F9/0F172A?text=Basim';}"
+                alt="Muhammed Basim.v"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-stone-900 tracking-tight uppercase leading-tight">MUHAMMED BASIM.V</h1>
+              <p class="text-xs sm:text-sm font-bold text-blue-700 mt-0.5">Unity Game Developer (2D / 2.5D / 3D) &amp; Game UI/UX Designer</p>
+              <p class="text-[11px] text-stone-500 mt-0.5 font-medium">📍 Perinthalmanna, Malappuram</p>
+            </div>
+          </div>
+          <div class="text-[11px] font-mono-code text-stone-700 sm:text-right space-y-0.5">
+            <div>📱 <a href="https://wa.me/918075690648" target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-bold hover:underline">+91 8075690648</a></div>
+            <div>✉️ <a href="mailto:basimvt21@gmail.com" class="text-blue-700 font-bold hover:underline">basimvt21@gmail.com</a></div>
+            <div>🔗 <a href="https://www.linkedin.com/in/basim-v-2a94b4414" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-bold hover:underline">linkedin.com/in/basim-v-2a94b4414</a></div>
+            <div>🎮 <a href="https://basimportfolio-self.vercel.app" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-bold hover:underline">basimportfolio-self.vercel.app</a></div>
+          </div>
         </div>
-        <div class="text-xs font-mono-code text-stone-600 sm:text-right space-y-0.5">
-          <div>Kerala, India</div>
-          <div>basimvt21@gmail.com</div>
-          <div>www.linkedin.com/in/basim-v-2a94b4414</div>
-        </div>
-      </div>
 
-      <!-- Technical Skills -->
-      <div class="mb-4">
-        <h3 class="text-xs font-mono-code font-bold uppercase tracking-wider text-blue-700 mb-1.5">Technical Skills</h3>
-        <div class="flex flex-wrap gap-1.5 text-xs">
-          <span class="px-2.5 py-1 bg-stone-100 border border-stone-300 rounded-lg font-semibold">Unity 6 (2D / 2.5D / 3D)</span>
-          <span class="px-2.5 py-1 bg-stone-100 border border-stone-300 rounded-lg font-semibold">C# Gameplay &amp; UI Systems</span>
-          <span class="px-2.5 py-1 bg-stone-100 border border-stone-300 rounded-lg font-semibold">Unity Canvas &amp; TextMeshPro</span>
-          <span class="px-2.5 py-1 bg-stone-100 border border-stone-300 rounded-lg font-semibold">Game Feel, Physics &amp; Juice</span>
-          <span class="px-2.5 py-1 bg-stone-100 border border-stone-300 rounded-lg font-semibold">PlayerPrefs &amp; Save Architecture</span>
-          <span class="px-2.5 py-1 bg-stone-100 border border-stone-300 rounded-lg font-semibold">Python (Swayam NPTEL)</span>
+        <!-- Professional Summary -->
+        <div class="mb-3.5">
+          <h3 class="text-[11px] font-mono-code font-bold uppercase tracking-wider text-blue-700 border-b border-stone-200 pb-0.5 mb-1.5">Professional Summary</h3>
+          <p class="text-xs leading-relaxed text-stone-700">
+            Hands-on <strong>Unity Game Developer &amp; Game UI Designer</strong> with a strong portfolio of <strong>9 completed games</strong> across 2D and 2.5D genres. Experienced in C# gameplay programming, physics-driven mechanics, responsive arcade controls, and clean Unity Canvas interfaces. Passionate about crafting polished game feel and intuitive player experiences with interactive gameplay videos, ongoing 3D prototypes, and UI reels showcased at <a href="https://basimportfolio-self.vercel.app" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-semibold underline">basimportfolio-self.vercel.app</a>.
+          </p>
         </div>
-      </div>
 
-      <div class="space-y-4">
-        <div>
-          <h3 class="text-xs font-mono-code font-bold uppercase tracking-wider text-blue-700 mb-1.5">Completed Games (9 Titles)</h3>
+        <!-- Completed Game Projects (9 Titles) -->
+        <div class="mb-3.5">
+          <div class="flex items-center justify-between border-b border-stone-200 pb-0.5 mb-2">
+            <h3 class="text-[11px] font-mono-code font-bold uppercase tracking-wider text-blue-700">Completed Game Projects (9 Titles — Unity &amp; C#)</h3>
+            <span class="text-[10px] font-mono-code text-stone-500">Gameplay videos &amp; WIPs on portfolio</span>
+          </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-            <div class="p-2 bg-stone-50 rounded border border-stone-200">
-              <strong>1. Stack Block:</strong> Casual stacking game inspired by Perfect Stack—stack moving blocks accurately to build the tallest tower with timing and precision.
+            <div class="p-2 bg-stone-50 rounded-lg border border-stone-200">
+              <div class="flex items-center justify-between font-bold text-stone-900">
+                <span>1. Stack Block</span>
+                <span class="text-[10px] font-mono-code text-blue-700">Casual Stacking</span>
+              </div>
+              <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">
+                Casual stacking game inspired by <em>Perfect Stack</em>—players stack moving blocks accurately to build the tallest tower with timing and precision.
+              </p>
             </div>
-            <div class="p-2 bg-stone-50 rounded border border-stone-200">
-              <strong>2. Quick Smash:</strong> 2D casual arcade game where players smash popping characters using a hammer—test your reflexes, hit the right targets while avoiding dangerous ones, and score as many points as possible.
+            <div class="p-2 bg-stone-50 rounded-lg border border-stone-200">
+              <div class="flex items-center justify-between font-bold text-stone-900">
+                <span>2. Quick Smash</span>
+                <span class="text-[10px] font-mono-code text-blue-700">2D Casual Arcade</span>
+              </div>
+              <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">
+                2D casual arcade game where players smash popping characters with a hammer, testing reflexes to hit the right targets while avoiding dangerous ones to maximize score.
+              </p>
             </div>
-            <div class="p-2 bg-stone-50 rounded border border-stone-200">
-              <strong>3. Egg Catcher:</strong> 2D casual arcade game where players control a basket to catch eggs dropped by hens, testing reflexes and timing.
+            <div class="p-2 bg-stone-50 rounded-lg border border-stone-200">
+              <div class="flex items-center justify-between font-bold text-stone-900">
+                <span>3. Egg Catcher</span>
+                <span class="text-[10px] font-mono-code text-blue-700">2D Casual Arcade</span>
+              </div>
+              <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">
+                2D casual arcade game where players control a basket to catch eggs dropped by hens, testing reflexes and timing while minimizing misses.
+              </p>
             </div>
-            <div class="p-2 bg-stone-50 rounded border border-stone-200">
-              <strong>4. Bubble Shooter:</strong> 2D casual puzzle game where players shoot colorful bubbles to match and pop same-colored clusters and clear each level grid.
+            <div class="p-2 bg-stone-50 rounded-lg border border-stone-200">
+              <div class="flex items-center justify-between font-bold text-stone-900">
+                <span>4. Bubble Shooter</span>
+                <span class="text-[10px] font-mono-code text-blue-700">2D Casual Puzzle</span>
+              </div>
+              <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">
+                2D casual puzzle game where players aim and shoot colorful bubbles to match and pop same-colored clusters and clear each level grid.
+              </p>
             </div>
-            <div class="p-2 bg-stone-50 rounded border border-stone-200">
-              <strong>5. Crystal Core:</strong> 2D tower defense survival game where enemies attack the central crystal in waves—defend the crystal and survive as many waves as possible.
+            <div class="p-2 bg-stone-50 rounded-lg border border-stone-200">
+              <div class="flex items-center justify-between font-bold text-stone-900">
+                <span>5. Crystal Core</span>
+                <span class="text-[10px] font-mono-code text-blue-700">2D Tower Defense</span>
+              </div>
+              <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">
+                2D tower defense survival game where enemies attack the central crystal in waves; players eliminate incoming threats to survive as many waves as possible.
+              </p>
             </div>
-            <div class="p-2 bg-stone-50 rounded border border-stone-200">
-              <strong>6. Escape:</strong> 2D adventure game where players explore levels, collect all hidden spirit gems, avoid enemies, and reach the exit portal before time runs out.
+            <div class="p-2 bg-stone-50 rounded-lg border border-stone-200">
+              <div class="flex items-center justify-between font-bold text-stone-900">
+                <span>6. Escape</span>
+                <span class="text-[10px] font-mono-code text-blue-700">2D Adventure</span>
+              </div>
+              <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">
+                2D adventure game where players explore stages, collect all hidden spirit gems, avoid enemies, and reach the exit portal before time runs out.
+              </p>
             </div>
-            <div class="p-2 bg-stone-50 rounded border border-stone-200">
-              <strong>7. Endless Dodge:</strong> 2D endless survival game where players control a character and dodge falling meteors to survive as long as possible and beat their high score.
+            <div class="p-2 bg-stone-50 rounded-lg border border-stone-200">
+              <div class="flex items-center justify-between font-bold text-stone-900">
+                <span>7. Endless Dodge</span>
+                <span class="text-[10px] font-mono-code text-blue-700">2D Endless Survival</span>
+              </div>
+              <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">
+                2D endless survival game where players dodge falling meteors and obstacles to survive as long as possible and beat their personal high score.
+              </p>
             </div>
-            <div class="p-2 bg-stone-50 rounded border border-stone-200">
-              <strong>8. Paper Blink:</strong> 2D platformer game featuring a cute cube-shaped character jumping across platforms and activating traps to defeat enemies in a paper-art world.
+            <div class="p-2 bg-stone-50 rounded-lg border border-stone-200">
+              <div class="flex items-center justify-between font-bold text-stone-900">
+                <span>8. Paper Blink</span>
+                <span class="text-[10px] font-mono-code text-blue-700">2D Platformer</span>
+              </div>
+              <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">
+                2D platformer featuring a cube-shaped character jumping across platforms, navigating obstacles, and activating traps to defeat enemies in a paper-art world.
+              </p>
             </div>
-            <div class="p-2 bg-stone-50 rounded border border-stone-200 sm:col-span-2">
-              <strong>9. Sand Ball:</strong> 2.5D casual puzzle game inspired by Sand Balls—dig paths through the sand, avoid obstacles, and guide balls to the destination to complete each level.
+            <div class="p-2 bg-stone-50 rounded-lg border border-stone-200 sm:col-span-2">
+              <div class="flex items-center justify-between font-bold text-stone-900">
+                <span>9. Sand Ball</span>
+                <span class="text-[10px] font-mono-code text-blue-700">2.5D Casual Physics Puzzle</span>
+              </div>
+              <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">
+                2.5D casual puzzle game inspired by <em>Sand Balls</em>—players dig paths through the sand, avoid obstacles, and guide balls to the destination to complete each level.
+              </p>
             </div>
           </div>
         </div>
 
-        <div>
-          <h3 class="text-xs font-mono-code font-bold uppercase tracking-wider text-amber-700 mb-1.5">Ongoing Projects &amp; Active Prototypes (3 Titles)</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-            <div class="p-2 bg-amber-50/70 rounded border border-amber-300">
-              <strong>1. Pixel Board (WIP):</strong> Ongoing 3D puzzle game where colorful creatures collect matching pixels from a board and carry them back to their cages.
-            </div>
-            <div class="p-2 bg-amber-50/70 rounded border border-amber-300">
-              <strong>2. Ant Run (WIP):</strong> Ongoing 2.5D game combining 3D terrain with 2D decorations and environmental objects in a mixed-art visual world.
-            </div>
-            <div class="p-2 bg-amber-50/70 rounded border border-amber-300">
-              <strong>3. Cube Escape (WIP):</strong> Ongoing 3D puzzle game where players rotate a cube and guide directional arrows along clear paths to clear the cube's faces.
-            </div>
+        <!-- Technical Skills (Placed Below Completed Game Projects) -->
+        <div class="mb-3.5">
+          <h3 class="text-[11px] font-mono-code font-bold uppercase tracking-wider text-blue-700 border-b border-stone-200 pb-0.5 mb-1.5">Technical Skills</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-1 text-xs text-stone-800 leading-snug">
+            <div><strong class="text-stone-900">Game Engine:</strong> Unity (2D, 2.5D &amp; 3D Workflows, Prefabs, Physics, Scene Management)</div>
+            <div><strong class="text-stone-900">Programming:</strong> C# (Gameplay Loops, State Machines, Wave Spawners, Save Systems)</div>
+            <div><strong class="text-stone-900">Game UI / UX:</strong> Unity Canvas, TextMeshPro, Modular Shop, Inventory &amp; Roster UI</div>
+            <div><strong class="text-stone-900">Additional Languages:</strong> Python (Swayam NPTEL Certified)</div>
           </div>
         </div>
 
+        <!-- Education & Certifications -->
         <div>
-          <h3 class="text-xs font-mono-code font-bold uppercase tracking-wider text-blue-700 mb-1.5">Game UI &amp; Systems Showcases (4 Video Reels)</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-            <div class="p-2 bg-blue-50/70 rounded border border-blue-200">
-              <strong>Summora Shop UI Works:</strong> Multi-tab store (Summora, Items, Special, Gems) with dual-currency checks &amp; confirmation modals.
+          <h3 class="text-[11px] font-mono-code font-bold uppercase tracking-wider text-blue-700 border-b border-stone-200 pb-0.5 mb-1.5">Education &amp; Certifications</h3>
+          <div class="space-y-1 text-xs text-stone-800">
+            <div class="flex flex-col sm:flex-row sm:justify-between">
+              <span><strong>Bachelor of Computer Applications (BCA)</strong> — St. Mary's College, Puthanangadi</span>
+              <span class="font-mono-code text-[10px] text-stone-500">Undergraduate Degree</span>
             </div>
-            <div class="p-2 bg-blue-50/70 rounded border border-blue-200">
-              <strong>Shop UI Works:</strong> Live pedestal preview cosmetics shop (Skins, Accessories, Pets, Trails) with dynamic character swapping.
+            <div class="flex flex-col sm:flex-row sm:justify-between">
+              <span><strong>Game Development Specialization</strong> — EXR.games Institute</span>
+              <span class="font-mono-code text-[10px] text-stone-500">Unity &amp; C# Training</span>
             </div>
-            <div class="p-2 bg-blue-50/70 rounded border border-blue-200">
-              <strong>MySummora UI Works:</strong> Parchment squad roster with live Element/HP/ATK/DEF inspector &amp; 3-slot Active Team equip system.
-            </div>
-            <div class="p-2 bg-blue-50/70 rounded border border-blue-200">
-              <strong>Inventory UI Works:</strong> Slot-based RPG grid inventory with stack counters, item lore inspector &amp; real-time potion usage.
+            <div class="flex flex-col sm:flex-row sm:justify-between">
+              <span><strong>Python for Data Science</strong> — Swayam NPTEL</span>
+              <span class="font-mono-code text-[10px] text-stone-500">Certified</span>
             </div>
           </div>
-        </div>
-
-        <div>
-          <h3 class="text-xs font-mono-code font-bold uppercase tracking-wider text-blue-700 mb-1">Education &amp; Certifications</h3>
-          <ul class="text-xs sm:text-sm text-stone-700 list-disc pl-5 space-y-0.5">
-            <li><strong>Bachelor of Computer Applications (BCA)</strong> — St. Mary's College, Puthanangadi</li>
-            <li><strong>Game Development Specialization</strong> — EXR.games Institute</li>
-            <li><strong>Python for Data Science Certification</strong> — Swayam NPTEL</li>
-          </ul>
         </div>
       </div>
     </div>
@@ -2145,6 +2216,43 @@
       const modal = document.getElementById('resume-modal');
       if (modal) modal.classList.remove('hidden');
       playPaperRustle(0.08, 0.12);
+    }
+
+    async function downloadPortfolioCVPDF() {
+      const btn = document.getElementById('portfolio-download-pdf-btn');
+      const element = document.getElementById('portfolio-cv-sheet');
+      if (!element || !window.html2pdf) {
+        window.print();
+        return;
+      }
+
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '⏳ Generating PDF...';
+      btn.disabled = true;
+
+      try {
+        const opt = {
+          margin: [6, 8, 6, 8],
+          filename: 'Muhammed_Basim_v.pdf',
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true, allowTaint: true, logging: false },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+        const worker = html2pdf().set(opt).from(element).toPdf();
+        const pdf = await worker.get('pdf');
+        const totalPages = pdf.internal.getNumberOfPages();
+        if (totalPages > 1) {
+          for (let i = totalPages; i > 1; i--) {
+            pdf.deletePage(i);
+          }
+        }
+        pdf.save('Muhammed_Basim_v.pdf');
+      } catch (err) {
+        window.print();
+      } finally {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+      }
     }
 
     // -------------------------------------------------------------------------
